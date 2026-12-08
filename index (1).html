@@ -1,0 +1,1588 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#312e81">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>الإشراف العام</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb;--card:#ffffff;--card2:#f8f9fe;--tx:#14182f;--mut:#64748b;--bd:#e2e8f0;
+  --ac:#4f46e5;--acb:#eef2ff;--ok:#059669;--okb:#d1fae5;--bad:#e11d48;--badb:#ffe4e6;--warn:#d97706;--warnb:#fef3c7;
+  --h1:#1e1b4b;--h2:#4338ca;--h3:#0d9488;
+  --cbg:93%;--ctx:28%;--cs:76%;
+  --sh:0 2px 10px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.04);
+  box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b0f1d;--card:#141a2e;--card2:#1b233d;--tx:#f1f5f9;--mut:#94a3b8;--bd:#242e4d;
+  --ac:#818cf8;--acb:#1e264a;--ok:#34d399;--okb:#064e3b;--bad:#fb7185;--badb:#4c0519;--warn:#fbbf24;--warnb:#451a03;
+  --h1:#0f172a;--h2:#312e81;--h3:#0f766e;
+  --cbg:22%;--ctx:82%;--cs:48%;--sh:none
+}}
+:root[data-theme="dark"]{
+  --bg:#0b0f1d;--card:#141a2e;--card2:#1b233d;--tx:#f1f5f9;--mut:#94a3b8;--bd:#242e4d;
+  --ac:#818cf8;--acb:#1e264a;--ok:#34d399;--okb:#064e3b;--bad:#fb7185;--badb:#4c0519;--warn:#fbbf24;--warnb:#451a03;
+  --h1:#0f172a;--h2:#312e81;--h3:#0f766e;
+  --cbg:22%;--ctx:82%;--cs:48%;--sh:none
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0 auto;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,"Segoe UI",Arial,sans-serif;font-size:15px;max-width:720px;padding:0 12px 104px}
+
+/* Header */
+.hd{position:fixed;top:0;inset-inline:0;margin:0 auto;max-width:720px;z-index:11;transition:transform .24s ease;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 9px;background:linear-gradient(135deg,var(--h1),var(--h2) 58%,var(--h3));color:#fff;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(15,23,42,.25)}
+.hd.hide{transform:translateY(calc(-100% - 16px));pointer-events:none}
+.nav button.tog{flex:.75;border-inline-start:1px solid var(--bd);border-radius:14px;color:var(--ac)}
+.tp{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tp h1{font-size:16px;font-weight:800;margin:0;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.tpa{display:flex;align-items:center;gap:5px}
+.ib{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.14);color:#fff;border-radius:10px;width:30px;height:30px;display:grid;place-items:center;font-size:14px;cursor:pointer;padding:0}
+#clk{font-size:11px;background:linear-gradient(to left,rgba(255,255,255,.35) var(--p,0%),rgba(255,255,255,.14) 0);border:1px solid rgba(255,255,255,.22);padding:4px 9px;border-radius:99px;white-space:nowrap;backdrop-filter:blur(6px)}
+.sg{display:flex;background:rgba(0,0,0,.25);border-radius:11px;padding:2px;flex:none}
+.sg button{border:0;background:none;color:#fff;font:inherit;font-size:12px;padding:3px 10px;border-radius:9px;cursor:pointer;opacity:.85}
+.sg button.on{background:#fff;color:var(--h2);font-weight:800;opacity:1;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+
+.ext{display:grid;grid-template-rows:1fr;transition:grid-template-rows .26s ease}
+.exti{overflow:hidden;min-height:0}
+.hd.mini .ext{grid-template-rows:0fr}
+.sum{display:none;font-size:11.5px;opacity:.95;margin-top:5px;text-align:center;cursor:pointer;background:rgba(255,255,255,.12);padding:3px 8px;border-radius:10px}
+.hd.mini .sum{display:block}
+
+/* Week bar */
+.wkbar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;background:rgba(0,0,0,.16);border-radius:11px;padding:3px 6px;font-size:11px}
+.wkbar button{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:11px;padding:2px 8px;border-radius:8px;cursor:pointer;font-weight:700}
+.wkbar span{opacity:.95;font-weight:600}
+
+/* Days & Periods */
+.rw{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0;margin:6px 0 0}
+.rw::-webkit-scrollbar{display:none}
+.ch{position:relative;flex:1;min-width:0;border:0;border-radius:11px;padding:4px 2px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:12px;text-align:center;cursor:pointer;line-height:1.25}
+.ch.on{background:#fff;color:var(--h2);font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.ch small{font-size:9.5px;opacity:.82;display:block}
+.ch.br{flex:none;background:none;padding:0 3px;align-self:center;font-size:13px;cursor:default}
+.rw.pp .ch{padding:5px 0;min-width:30px;font-size:13px}
+.rw.pp .ch[data-x]{flex:none;padding:5px 9px;font-size:12px}
+.ch.live::after{content:"";position:absolute;top:3px;inset-inline-end:4px;width:6px;height:6px;border-radius:50%;background:#10b981;animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.25;transform:scale(1.6)}}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+
+/* Stats strip (4 equal tappable pills for portrait mobile) */
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}
+.st button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.14);color:#fff;font:inherit;border-radius:11px;padding:5px 2px;font-size:10.5px;display:flex;align-items:baseline;justify-content:center;gap:4px;cursor:pointer;white-space:nowrap}
+.st button.on{background:rgba(255,255,255,.28);border-color:#fff;font-weight:800}
+.st b{font-size:14.5px;font-weight:800}
+.st .w{background:#fff;color:var(--bad);border-color:#fff}
+.st .w.on{box-shadow:0 0 0 2px rgba(255,255,255,.65)}
+
+/* Cards & Lists */
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh);padding:12px;margin:10px 0}
+.gt{font-size:12.5px;font-weight:800;color:var(--ac);margin:14px 4px 4px;display:flex;align-items:center;justify-content:space-between}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh);padding:10px 12px;margin:8px 0;border-inline-start:4px solid hsl(var(--h,245) 68% 54%)}
+.av,.cls{flex:none;display:grid;place-items:center;font-weight:800;background:hsl(var(--h,245) var(--cs) var(--cbg));color:hsl(var(--h,245) 62% var(--ctx))}
+.av{width:40px;height:40px;border-radius:12px;font-size:16px}
+.cls{min-width:56px;padding:5px 6px;border-radius:12px;text-align:center}
+.cls b{font-size:17px;line-height:1.1}
+.cls small{font-size:9.5px;font-weight:700;opacity:.9}
+.mid{flex:1;min-width:0}
+.mid>b{font-size:14.5px;font-weight:800}
+.cp,.tg{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin:3px 3px 0 0;background:hsl(var(--h,245) var(--cs) var(--cbg));color:hsl(var(--h,245) 62% var(--ctx))}
+.tg{background:var(--acb);color:var(--ac)}
+.tg.r{background:var(--badb);color:var(--bad)}
+.tg.g{background:var(--okb);color:var(--ok)}
+.tg.y{background:var(--warnb);color:var(--warn)}
+.ab .mid>b{text-decoration:line-through;opacity:.55}
+.bt{display:flex;flex-direction:column;gap:5px;flex:none}
+.bt-row{display:flex;gap:4px;align-items:center}
+
+/* Buttons & Inputs */
+.mn{border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none}
+.mn.red{background:var(--badb);color:var(--bad);border-color:transparent}
+.mn.ok{background:var(--okb);color:var(--ok);border-color:transparent}
+.mn.sm{padding:4px 8px;font-size:11px;min-height:28px}
+.bp{border:0;border-radius:12px;padding:9px 14px;background:linear-gradient(135deg,var(--h2),var(--ac));color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(79,70,229,.28)}
+.r2{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.mut{color:var(--mut);font-size:12.5px;margin:6px 0;line-height:1.65}
+.nb{padding:9px 0;border-bottom:1px solid var(--bd)}.nb:last-child{border:0}
+.bar{height:7px;border-radius:9px;background:var(--acb);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+select,input[type="text"],input[type="search"],input:not([type]){width:100%;margin-top:6px;border-radius:11px;border:1px solid var(--bd);padding:9px 11px;background:var(--card2);color:var(--tx);font:inherit;font-size:13.5px}
+
+/* Stepper & Segmented mini */
+.stp{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--bd);border-radius:11px;padding:3px 6px}
+.stp button{border:0;background:var(--acb);color:var(--ac);width:26px;height:26px;border-radius:8px;font-weight:800;font-size:15px;cursor:pointer}
+.stp b{min-width:18px;text-align:center;font-size:14px}
+.tabs2{display:inline-flex;background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:2px}
+.tabs2 button{border:0;background:none;color:var(--mut);font:inherit;font-size:11.5px;padding:3px 10px;border-radius:8px;cursor:pointer;font-weight:700}
+.tabs2 button.on{background:var(--ac);color:#fff}
+
+/* Bottom Nav */
+.nav{position:fixed;inset-inline:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:11;display:flex;gap:4px;max-width:700px;margin:auto;background:var(--card);border:1px solid var(--bd);border-radius:22px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:5px}
+.nav button{position:relative;flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:11px;font-weight:600;padding:5px 0;border-radius:17px;cursor:pointer}
+.nav i{display:flex;align-items:center;justify-content:center;height:22px;margin-bottom:1px;font-style:normal}.nav button.on i{transform:scale(1.08)}
+.nav button.on{color:#fff;background:linear-gradient(135deg,var(--h2),var(--ac));font-weight:800}
+.bdg{position:absolute;top:2px;inset-inline-end:18%;background:var(--bad);color:#fff;font-size:9.5px;font-weight:800;min-width:16px;height:16px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+
+/* Modal / Bottom Sheet */
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);z-index:30;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.ov.on{display:flex}
+.mdl{background:var(--card);border:1px solid var(--bd);border-radius:22px;width:100%;max-width:520px;max-height:85vh;overflow-y:auto;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:up .2s ease}
+.mdl-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mdl-h h3{margin:0;font-size:16px;font-weight:800}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.pbtn{border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:11px;padding:8px 4px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-align:center}
+.pbtn.on{background:var(--badb);color:var(--bad);border-color:var(--bad)}
+
+.toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#0f172a;color:#fff;padding:8px 16px;border-radius:99px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:40;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.toast.on{opacity:1}
+button{transition:transform .1s}button:active{transform:scale(.95)}
+.an .it,.an .box{animation:up .25s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Search Timetable */
+.tcard{background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);padding:12px;margin:10px 0}
+.tcard-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.stbl-wrap{overflow-x:auto;margin:6px -4px 0;padding:0 4px}
+.stbl{width:100%;border-collapse:separate;border-spacing:4px;min-width:340px;font-size:11.5px}
+.stbl th{color:var(--mut);font-weight:700;padding:3px 2px;text-align:center;font-size:11px}
+.stbl td.day{font-weight:800;color:var(--tx);white-space:nowrap;padding:4px 6px;background:var(--card2);border-radius:8px;text-align:center;font-size:11.5px}
+.stbl td.day.tdy{background:var(--acb);color:var(--ac)}
+.scell{text-align:center;padding:4px 2px;border-radius:9px;background:var(--card2);color:var(--mut);min-width:38px;height:36px;vertical-align:middle}
+.scell.busy{background:hsl(var(--h,245) var(--cs) var(--cbg));color:hsl(var(--h,245) 62% var(--ctx));font-weight:800}
+.scell.busy small{display:block;font-size:9px;font-weight:600;opacity:.85;line-height:1.1}
+.scell.now{outline:2px solid var(--ac);outline-offset:-1px}
+
+.sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qchip{border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:99px;padding:4px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.qchip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+
+#sp{transition:height .22s ease}
+.hd-bar{margin-top:7px;padding:3px 0 1px;text-align:center;font-size:11px;font-weight:700;opacity:.88;cursor:pointer;border-top:1px solid rgba(255,255,255,.16);user-select:none}
+.hd-bar:active{opacity:1}
+
+.toast{display:flex;align-items:center;gap:10px;pointer-events:none}
+.toast.on{pointer-events:auto}
+.toast button{border:0;background:var(--ac);color:#fff;font:inherit;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;cursor:pointer}
+.duty{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 12px;margin:8px 0;font-size:12px}
+.duty-items{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.duty-items span{background:var(--card2);border:1px solid var(--bd);padding:2px 8px;border-radius:99px}
+.blist{max-height:52vh;overflow-y:auto;margin:8px 0;border:1px solid var(--bd);border-radius:12px;padding:4px}
+.brow{display:flex;align-items:center;justify-content:space-between;padding:7px 8px;border-bottom:1px solid var(--bd);gap:8px}
+.brow:last-child{border:0}
+
+@media (max-width:480px){
+  body{padding:0 10px 96px;font-size:14.5px}
+  .hd{padding:calc(6px + env(safe-area-inset-top,0px)) 10px 7px;border-radius:0 0 20px 20px}
+  .tp h1{font-size:15px}
+  .sg button{padding:3px 8px;font-size:11.5px}
+  #clk{font-size:10.5px;padding:3px 7px}
+  .ib{width:28px;height:28px}
+  .nav{inset-inline:6px;padding:4px;gap:2px;border-radius:20px}
+  .nav button{font-size:9.5px;padding:4px 0;min-width:0;letter-spacing:-.2px}
+  .it{padding:9px 10px;gap:8px}
+  .cls{min-width:50px;padding:4px 5px}
+  .cls b{font-size:15.5px}
+}
+
+.ib.lck{background:rgba(251,191,36,.32);border-color:#fbbf24;color:#fef08a}
+.nowbar{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:11px;font-size:12.5px;font-weight:700;margin:6px 0 8px;background:var(--acb);color:var(--ac)}
+.nowbar.ok{background:var(--okb);color:var(--ok)}
+.nowbar.r{background:var(--badb);color:var(--bad)}
+.nowbar.y{background:var(--warnb);color:var(--warn)}
+
+[data-tinfo]{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(128,128,160,.45);text-underline-offset:3px}
+[data-tinfo]:active{opacity:.7}
+
+[data-cinfo],[data-phed],[data-dir]{cursor:pointer}
+[data-cinfo],[data-phed],[data-dir]:active{transform:scale(.95)}
+
+/* Intro & Exit Splash */
+.spl{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(145deg,var(--h1),var(--h2) 55%,var(--h3));color:#fff;transition:opacity .45s ease,transform .45s ease}
+.spl.off{opacity:0;transform:scale(1.03);pointer-events:none}
+.spl-ic{width:96px;height:96px;border-radius:28px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.32);backdrop-filter:blur(10px);display:grid;place-items:center;margin-bottom:16px;box-shadow:0 16px 36px rgba(0,0,0,.28);animation:splIn .55s cubic-bezier(.2,.9,.3,1)}
+.spl h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.2px}
+.spl .sch{margin:8px 0 4px;font-size:17px;font-weight:700;background:rgba(255,255,255,.16);padding:5px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.24)}
+.spl .crd{margin-top:14px;font-size:13.5px;line-height:1.7;opacity:.92}
+.spl .crd b{display:block;font-size:15px;font-weight:800}
+.spl-bar{width:140px;height:4px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:22px;overflow:hidden}
+.spl-bar i{display:block;height:100%;width:45%;background:#fff;border-radius:99px;animation:splLoad 1.4s ease-in-out infinite}
+.spl-acts{display:flex;gap:10px;margin-top:22px}
+.spl-acts button{border:0;border-radius:13px;padding:10px 20px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.spl-acts .go{background:#fff;color:var(--h2)}
+.spl-acts .bk{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3)}
+@keyframes splIn{from{opacity:0;transform:scale(.82) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes splLoad{0%{transform:translateX(120%)}100%{transform:translateX(-220%)}}
+
+.rsel{display:flex;gap:6px;align-items:center;margin-top:8px}
+.rsel select{margin-top:0;flex:1;min-width:0;padding:8px 10px;font-size:13px}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+
+.sdot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#94a3b8;margin-inline-start:3px}
+.sdot.ok{background:#10b981;box-shadow:0 0 6px #10b981}
+.sdot.err{background:#f43f5e}
+</style></head><body>
+<div class="spl" id="spl">
+  <div class="spl-ic"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gShield" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#e0e7ff" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="gGold" x1="22" y1="10" x2="42" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 7L51 14V30C51 43.2 42.6 52.8 32 57C21.4 52.8 13 43.2 13 30V14L32 7Z" fill="url(#gShield)" fill-opacity="0.18" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M21 26C21 24.5 22.3 23.5 23.8 23.9C27.2 24.8 30 26.2 32 28C34 26.2 36.8 24.8 40.2 23.9C41.7 23.5 43 24.5 43 26V39.5C43 40.7 42.1 41.7 40.9 41.9C37.6 42.5 34.4 43.8 32 45.6C29.6 43.8 26.4 42.5 23.1 41.9C21.9 41.7 21 40.7 21 39.5V26Z" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M32 28V45.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M32 13L34.1 17.3L38.8 18L35.4 21.3L36.2 26L32 23.8L27.8 26L28.6 21.3L25.2 18L29.9 17.3L32 13Z" fill="url(#gGold)"/>
+</svg></div>
+  <h2>الإشراف العام</h2>
+  <div class="sch">مدرسة جيل المستقبل الخاصة</div>
+  <div class="crd"><b>إعداد أ/ عبدالرازق فرج</b>معلم اللغة العربية</div>
+  <div class="spl-bar"><i></i></div><small style="margin-top:10px;opacity:.65;font-size:11px">اضغط في أي مكان للتخطي</small>
+</div>
+<div class="spl off" id="exitov">
+  <div class="spl-ic"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gShield" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#e0e7ff" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="gGold" x1="22" y1="10" x2="42" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 7L51 14V30C51 43.2 42.6 52.8 32 57C21.4 52.8 13 43.2 13 30V14L32 7Z" fill="url(#gShield)" fill-opacity="0.18" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M21 26C21 24.5 22.3 23.5 23.8 23.9C27.2 24.8 30 26.2 32 28C34 26.2 36.8 24.8 40.2 23.9C41.7 23.5 43 24.5 43 26V39.5C43 40.7 42.1 41.7 40.9 41.9C37.6 42.5 34.4 43.8 32 45.6C29.6 43.8 26.4 42.5 23.1 41.9C21.9 41.7 21 40.7 21 39.5V26Z" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M32 28V45.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M32 13L34.1 17.3L38.8 18L35.4 21.3L36.2 26L32 23.8L27.8 26L28.6 21.3L25.2 18L29.9 17.3L32 13Z" fill="url(#gGold)"/>
+</svg></div>
+  <h2>في أمان الله</h2>
+  <div class="sch">مدرسة جيل المستقبل الخاصة</div>
+  <div class="crd"><b>إعداد أ/ عبدالرازق فرج</b>معلم اللغة العربية</div>
+  <div class="spl-acts">
+    <button class="bk" id="exBack">رجوع للتطبيق</button>
+    <button class="go" id="exConfirm">خروج</button>
+  </div>
+</div>
+
+<div id="sp"></div>
+<header class="hd" id="hd">
+  <div class="tp">
+    <h1 id="apptitle">الإشراف</h1>
+    <div class="sg" id="sec"></div>
+    <div class="tpa">
+      <span id="clk"></span>
+      <button class="ib" id="thm" title="تغيير المظهر"></button>
+      <button class="ib" id="lck" title="قفل التعديلات"></button>
+      <button class="ib" id="cfg" title="الإعدادات والنسخ الاحتياطي"></button>
+    </div>
+  </div>
+  <div class="sum" id="sum"></div>
+  <div class="ext"><div class="exti">
+    <div class="wkbar" id="wkbar"></div>
+    <div class="rw" id="days"></div>
+    <div class="rw pp" id="pers"></div>
+    <div class="st" id="st"></div>
+  </div></div>
+  <div class="hd-bar" id="hdhide"></div>
+</header>
+<main id="out"></main>
+<nav class="nav" id="nav"></nav>
+<div class="ov" id="ov"><div class="mdl" id="mdl"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const SEC={"u":{"T":[["عبدالرازق فرج",[[0,1,14,7],[0,2,14,7],[0,5,11,7],[0,6,11,7],[0,7,14,4],[1,1,11,7],[1,2,11,7],[1,6,14,7],[1,7,14,7],[3,1,11,7],[3,2,11,7],[3,5,14,4],[3,6,14,7],[3,7,14,7],[4,1,14,7],[4,2,14,7],[4,5,11,7],[4,6,11,7],[4,7,14,4]]],["طه حسين",[[0,1,10,7],[0,2,10,7],[0,5,12,7],[0,6,12,7],[1,1,12,7],[1,2,12,7],[1,6,13,7],[1,7,13,7],[2,1,13,7],[2,2,13,7],[2,3,10,7],[2,4,10,7],[3,1,13,7],[3,2,13,7],[3,3,12,7],[3,4,12,7],[3,6,10,7],[3,7,10,7],[4,1,12,7],[4,2,12,7],[4,3,10,7],[4,4,10,7],[4,5,13,7],[4,6,13,7]]],["عبدالفتاح محمد",[[1,1,7,7],[1,2,7,7],[1,5,8,7],[1,6,8,7],[2,1,7,7],[2,2,7,7],[2,5,8,7],[2,6,8,7],[3,1,8,7],[3,2,8,7],[3,6,7,7],[3,7,7,7],[4,2,7,7],[4,3,7,7],[4,4,7,7],[4,5,8,7],[4,6,8,7],[4,7,8,7]]],["سوسن ياسين",[[0,3,6,7],[0,4,6,7],[0,5,9,7],[0,6,6,4],[0,7,12,4],[1,2,9,7],[1,3,9,7],[1,4,12,4],[1,5,6,7],[1,6,6,7],[1,7,6,4],[2,2,9,7],[2,3,9,7],[2,4,6,7],[2,7,12,4],[3,1,6,7],[3,2,6,7],[3,3,9,7],[3,4,9,7],[3,7,6,4],[4,1,9,7],[4,2,9,7],[4,4,6,4],[4,6,6,7],[4,7,6,7]]],["خلود محمود",[[0,1,4,7],[0,2,4,7],[0,4,4,4],[0,5,5,7],[0,6,5,7],[1,3,5,7],[1,4,5,7],[1,6,4,7],[1,7,4,7],[2,5,4,7],[2,6,4,7],[2,7,4,4],[3,1,4,7],[3,2,4,7],[3,4,13,4],[3,5,4,4],[3,6,5,7],[3,7,5,7],[4,1,5,7],[4,2,5,7],[4,3,4,7],[4,4,4,4],[4,5,5,7],[4,7,13,4]]],["شروق أحمد",[[0,1,3,7],[0,2,3,7],[0,5,2,4],[0,6,2,7],[0,7,2,7],[1,1,2,7],[1,2,2,7],[1,3,3,7],[1,4,3,7],[1,6,2,4],[1,7,11,4],[2,1,2,7],[2,2,2,7],[2,3,3,7],[2,4,3,7],[2,7,11,4],[3,1,3,7],[3,2,3,7],[3,3,2,7],[3,4,2,7],[3,7,11,4],[4,4,3,7],[4,5,2,4],[4,6,2,4],[4,7,2,7]]],["بثينة شعبان",[[0,2,0,7],[0,3,0,7],[0,4,10,4],[0,5,1,7],[0,6,1,7],[0,7,0,4],[1,1,0,7],[1,2,0,7],[1,3,1,7],[1,4,1,7],[1,6,0,4],[1,7,0,4],[2,1,1,7],[2,2,1,7],[2,3,0,7],[2,5,10,4],[2,7,0,4],[3,2,0,7],[3,3,0,7],[3,5,10,4],[3,7,1,7],[4,3,0,7],[4,4,0,7],[4,6,1,7],[4,7,1,7]]],["كمال إسماعيل",[[1,5,14,3],[2,5,14,3],[3,4,14,3],[4,5,14,3]]],["علا محمد طه",[[0,2,11,3],[0,3,11,3],[0,4,7,3],[0,5,7,3],[1,1,6,3],[1,2,6,3],[1,5,10,3],[1,6,10,3],[1,7,8,3],[2,1,11,3],[2,2,11,3],[2,3,4,3],[2,4,4,3],[2,5,6,3],[2,7,5,3],[3,1,5,3],[3,2,5,3],[3,3,10,3],[3,4,10,3],[4,1,4,3],[4,3,8,3],[4,4,8,3],[4,6,7,3]]],["شيماء محمود (دهب)",[[0,3,2,3],[0,4,0,3],[0,6,9,3],[0,7,1,3],[1,1,3,3],[1,2,1,3],[1,3,13,3],[1,4,13,3],[1,5,2,3],[2,1,0,3],[2,3,13,3],[2,4,13,3],[2,5,12,3],[2,6,12,3],[2,7,9,3],[3,1,9,3],[3,2,2,3],[3,4,1,3],[3,6,3,3],[4,1,3,3],[4,2,0,3],[4,3,12,3],[4,4,12,3]]],["محمود هواري",[[0,3,14,8],[0,4,14,8],[2,6,14,8],[2,7,14,8]]],["حسناء محمد",[[0,2,8,8],[0,4,11,8],[0,5,13,8],[0,6,13,8],[0,7,10,8],[1,1,13,8],[1,2,8,8],[1,3,12,8],[1,4,10,8],[1,6,11,8],[2,1,12,8],[2,2,12,8],[2,4,8,8],[2,6,9,8],[3,2,9,8],[3,5,11,8],[3,6,11,8],[3,7,12,8],[4,1,10,8],[4,2,10,8],[4,3,9,8],[4,4,13,8]]],["مي مصطفى",[[0,1,0,8],[0,2,5,8],[0,3,4,8],[0,5,3,8],[0,7,6,8],[1,1,1,8],[1,3,2,8],[1,5,7,8],[2,1,5,8],[2,2,0,8],[2,4,1,8],[2,5,2,8],[2,6,6,8],[2,7,3,8],[3,1,7,8],[3,3,3,8],[3,4,5,8],[3,6,0,8],[3,7,4,8],[4,1,6,8],[4,2,2,8],[4,4,1,8],[4,5,7,8],[4,6,4,8]]],["محمد أحمد",[[0,1,5,1],[0,3,7,1],[0,5,6,1],[0,6,3,1],[0,7,13,1],[1,1,8,1],[1,2,3,1],[1,5,12,1],[1,6,5,1],[1,7,7,1],[2,1,4,1],[2,2,14,1],[2,5,9,1],[2,7,6,1],[4,1,8,1],[4,2,4,1],[4,5,9,1],[4,6,10,1],[4,7,11,1]]],["رضوى أحمد",[[1,3,0,1],[1,4,2,1],[1,5,1,1],[3,1,2,1],[3,3,1,1],[3,5,0,1]]],["أمنية رجب",[[0,1,8,2],[0,3,13,2],[0,4,2,2],[0,7,11,2],[1,1,14,2],[1,2,5,2],[1,5,4,2],[1,6,3,2],[1,7,12,2],[2,4,12,2],[2,6,10,2],[2,7,1,2],[3,2,7,2],[3,3,14,2],[3,4,11,2],[3,7,13,2],[4,1,0,2],[4,2,6,2],[4,4,9,2],[4,7,10,2]]],["شيماء حمدي",[[0,1,13,6],[0,2,13,6],[0,3,12,6],[0,4,12,6],[0,5,10,6],[0,6,10,6],[1,1,10,6],[1,2,10,6],[1,3,14,6],[1,4,14,6],[2,1,10,6],[2,2,10,6],[2,3,14,6],[2,4,14,6],[2,6,13,6],[2,7,13,6],[3,1,12,6],[3,2,12,6],[3,5,13,6],[3,6,13,6],[4,3,14,6],[4,4,14,6],[4,6,12,6],[4,7,12,6]]],["لمياء زايد",[[0,1,9,6],[0,2,9,6],[0,3,8,6],[0,4,8,6],[0,6,7,6],[0,7,7,6],[1,3,11,6],[1,4,11,6],[1,5,9,6],[1,6,9,6],[2,1,8,6],[2,2,8,6],[2,3,7,6],[2,4,7,6],[2,5,11,6],[2,6,11,6],[3,3,7,6],[3,4,7,6],[3,5,8,6],[3,6,8,6],[4,1,11,6],[4,2,11,6],[4,6,9,6],[4,7,9,6]]],["جيهان السيد",[[0,1,6,6],[0,2,6,6],[0,3,5,6],[0,4,5,6],[0,6,4,6],[0,7,4,6],[1,1,4,6],[1,2,4,6],[1,6,1,6],[1,7,1,6],[2,1,6,6],[2,2,6,6],[2,3,5,6],[2,4,5,6],[3,1,1,6],[3,2,1,6],[3,3,4,6],[3,4,4,6],[3,5,6,6],[3,6,6,6],[4,1,1,6],[4,2,1,6],[4,6,5,6],[4,7,5,6]]],["ناريمان حمدي",[[0,3,3,6],[0,4,3,6],[0,5,0,6],[0,6,0,6],[1,5,3,6],[2,1,3,6],[2,3,2,6],[2,4,2,6],[2,5,0,6],[2,6,0,6],[3,5,3,6],[3,6,2,6],[3,7,2,6],[4,3,2,6],[4,4,2,6],[4,5,0,6],[4,6,0,6],[4,7,3,6]]],["هاجر عبد العزيز",[[0,1,12,0],[0,2,12,0],[0,4,13,0],[0,5,14,0],[1,2,14,0],[1,5,13,0],[1,6,12,0],[2,1,14,0],[2,3,12,0],[2,5,13,0],[3,1,14,0],[3,2,14,0],[3,3,13,0],[3,5,12,0],[4,1,13,0],[4,3,13,0],[4,5,12,0],[4,6,14,0]]],["حسناء عمر",[[0,1,11,0],[0,2,7,0],[0,3,10,0],[0,7,9,0],[1,1,9,0],[1,3,7,0],[1,4,8,0],[1,5,11,0],[1,7,10,0],[2,1,9,0],[2,3,8,0],[2,4,11,0],[2,5,7,0],[2,7,10,0],[3,2,10,0],[3,3,11,0],[3,4,8,0],[3,6,9,0],[4,1,7,0],[4,2,8,0],[4,4,11,0],[4,5,10,0]]],["فاطمة الزهراء",[[0,1,2,0],[0,5,4,0],[1,1,5,0],[1,3,6,0],[1,4,6,0],[2,2,4,0],[2,3,6,0],[2,5,5,0],[2,6,2,0],[3,3,5,0],[3,5,2,0],[3,6,4,0],[4,1,2,0],[4,3,5,0],[4,5,6,0],[4,7,4,0]]],["شهد عمر",[[1,4,0,0],[1,5,0,0],[3,1,0,0],[3,4,0,0]]],["منار بشير",[[0,3,9,5],[0,6,14,5],[0,7,8,5],[1,2,13,5],[1,3,10,5],[1,4,7,9],[1,7,9,5],[2,3,11,5],[2,6,7,5],[2,7,8,9],[3,1,10,5],[3,5,9,9],[3,6,12,5],[3,7,8,5],[4,2,13,5],[4,3,11,5],[4,7,7,5]]],["أميرة إبراهيم",[[0,1,1,9],[0,2,2,9],[0,4,1,5],[0,7,3,5],[1,3,4,5],[1,4,4,9],[1,5,5,5],[1,7,2,5],[2,2,3,5],[2,3,1,5],[2,4,0,5],[2,6,5,9],[2,7,2,5],[3,3,6,9],[3,4,6,5],[3,5,5,5],[3,7,0,9],[4,2,3,9],[4,3,6,5],[4,5,4,5],[4,7,0,5]]],["هاجر محمود",[[0,2,1,0],[1,7,3,0],[2,5,3,0],[2,6,1,0],[3,5,1,0],[3,7,3,0],[4,3,1,0],[4,5,3,0]]],["صباح هليل",[[0,1,7,4],[0,3,1,4],[0,4,9,4],[0,5,8,4],[0,6,8,4],[0,7,5,4],[1,3,8,4],[1,4,9,4],[1,6,7,4],[1,7,5,4],[2,2,5,4],[2,4,9,4],[2,5,1,4],[2,6,3,4],[2,7,7,4],[3,3,8,4],[3,4,3,4],[3,5,7,4],[3,6,1,4],[3,7,9,4],[4,3,3,4],[4,4,5,4],[4,5,1,4],[4,6,3,4]]]],"S":["انجليزي","بدني","حاسب","دراسات","دين","رسم","رياضيات","عربي","علوم","موسيقى"],"C":["4/1","4/2","4/3","4/4","5/1","5/2","5/3","6/1","6/2","6/3","1/1ع","1/2ع","2/1ع","2/2ع","3/1ع"],"P":[[480,525],[525,570],[570,615],[615,660],[680,720],[720,760],[760,800]],"B":[660,680],"BA":4},"l":{"T":[["منار محمد",[[0,1,0,4],[0,4,1,6],[0,5,0,6],[0,6,0,6],[1,1,0,4],[1,2,0,6],[1,3,0,6],[1,5,1,6],[1,6,1,6],[2,1,0,6],[2,2,0,6],[2,4,1,6],[2,5,1,6],[2,6,0,4],[3,1,0,2],[3,2,0,6],[3,3,0,6],[3,4,1,6],[3,5,1,6],[3,6,0,4],[4,1,0,6],[4,2,1,6],[4,3,1,6],[4,6,0,4]]],["فاطمة حسن",[[0,1,2,4],[0,2,3,6],[0,3,3,6],[0,4,2,6],[0,5,2,6],[1,2,2,6],[1,3,2,6],[1,4,3,6],[1,5,3,6],[1,6,2,4],[2,1,3,6],[2,2,3,6],[2,4,2,6],[2,5,2,6],[2,6,2,4],[3,1,3,6],[3,2,3,6],[3,3,2,4],[3,4,2,2],[3,5,2,6],[3,6,2,6],[4,1,2,4],[4,3,3,6],[4,6,2,6]]],["محمد فرج",[[0,1,4,6],[0,3,4,4],[0,5,5,6],[0,6,5,6],[1,1,4,2],[1,2,4,6],[1,3,4,6],[1,4,4,4],[1,6,5,6],[2,1,4,6],[2,2,4,6],[2,4,5,6],[2,5,5,6],[2,6,4,4],[3,1,5,6],[3,2,5,6],[3,4,4,6],[3,5,4,6],[3,6,4,4],[4,2,5,6],[4,3,5,6],[4,4,4,4],[4,5,4,6],[4,6,4,6]]],["نسمة",[[0,1,6,4],[0,3,5,4],[0,4,3,2],[0,5,6,6],[0,6,6,6],[1,1,5,4],[1,2,5,2],[1,4,6,6],[1,5,6,6],[1,6,6,4],[2,1,5,4],[2,3,1,2],[2,4,6,6],[2,5,6,6],[2,6,6,4],[3,2,6,6],[3,3,6,6],[3,4,5,4],[3,5,6,4],[3,6,6,2],[4,1,6,4],[4,4,5,4],[4,6,6,6]]],["هدير",[[0,1,7,4],[0,2,7,6],[0,3,7,6],[0,4,8,6],[0,5,8,6],[1,1,7,6],[1,2,7,6],[1,4,7,2],[1,5,7,4],[1,6,8,6],[2,3,7,4],[2,4,8,6],[2,5,8,6],[2,6,7,6],[3,1,7,6],[3,2,7,6],[3,4,7,4],[3,5,8,6],[3,6,8,6],[4,1,7,6],[4,2,7,6],[4,4,7,4],[4,5,8,6],[4,6,8,6]]],["أماني جابر",[[0,1,10,6],[0,3,9,2],[0,4,9,4],[0,5,9,6],[0,6,9,6],[1,1,10,6],[1,2,10,6],[1,4,9,6],[1,5,9,6],[1,6,9,4],[2,1,10,6],[2,2,10,6],[2,3,9,4],[2,4,9,6],[3,1,9,6],[3,2,9,6],[3,3,9,4],[3,5,10,6],[3,6,10,6],[4,2,10,6],[4,3,10,6],[4,4,9,4],[4,5,9,6],[4,6,9,6]]],["مروة تكال",[[0,1,11,4],[0,2,12,6],[0,3,12,6],[0,5,11,6],[0,6,11,6],[1,1,11,2],[1,3,11,6],[1,4,11,4],[1,5,12,6],[1,6,12,6],[2,1,11,6],[2,2,11,6],[2,4,12,6],[2,5,12,6],[2,6,11,4],[3,2,11,6],[3,3,11,6],[3,4,12,6],[3,6,11,4],[4,1,11,6],[4,2,11,6],[4,4,12,6],[4,5,12,6],[4,6,11,4]]],["شيماء محمود",[[0,1,13,6],[0,2,13,6],[0,4,13,4],[0,6,16,6],[1,1,16,6],[1,2,16,6],[1,3,13,2],[1,4,13,6],[1,5,13,6],[1,6,13,4],[2,2,13,4],[2,3,13,6],[2,4,16,6],[2,5,16,6],[3,1,13,6],[3,2,13,6],[3,3,13,4],[3,5,16,6],[3,6,16,6],[4,2,16,6],[4,3,16,6],[4,4,13,4],[4,5,13,6],[4,6,13,6]]],["هند أحمد",[[0,2,17,6],[0,3,17,6],[0,4,18,6],[0,6,17,4],[1,1,18,6],[1,2,18,6],[1,4,17,6],[1,5,17,2],[1,6,17,4],[2,1,18,6],[2,2,18,6],[2,3,17,4],[2,5,17,6],[2,6,17,6],[3,1,18,6],[3,2,18,6],[3,3,17,4],[3,4,17,6],[3,5,17,6],[4,1,18,6],[4,2,18,6],[4,3,17,4],[4,4,17,6],[4,5,17,6]]],["فاطمة محمد",[[0,1,14,4],[0,4,15,6],[0,5,14,6],[0,6,14,6],[1,1,14,2],[1,2,14,4],[1,3,14,6],[1,5,15,6],[1,6,15,6],[2,2,15,6],[2,3,15,6],[2,4,14,4],[2,5,14,6],[2,6,14,6],[3,1,14,6],[3,2,14,6],[3,4,14,4],[3,5,15,6],[3,6,15,6],[4,1,15,6],[4,2,15,6],[4,4,14,6],[4,5,14,6],[4,6,14,4]]],["فاتن",[[0,2,1,4],[0,3,8,4],[0,4,10,4],[0,6,3,4],[1,2,3,4],[1,3,8,2],[1,4,1,4],[1,5,8,4],[1,6,10,4],[2,2,1,4],[2,3,3,4],[2,4,10,4],[2,6,8,4],[3,2,8,4],[3,3,1,4],[3,4,10,4],[3,5,12,2],[3,6,3,4],[4,2,3,4],[4,3,8,4],[4,4,10,2],[4,5,1,4],[4,6,10,4]]],["حليمة",[[0,2,16,4],[0,3,15,2],[0,4,12,4],[0,5,18,4],[0,6,15,4],[1,2,12,4],[1,3,16,4],[1,4,15,4],[1,6,18,4],[2,2,16,2],[2,3,12,4],[2,4,18,4],[2,5,15,4],[2,6,16,4],[3,2,16,4],[3,3,12,4],[3,4,15,4],[3,6,18,4],[4,2,12,4],[4,3,15,4],[4,4,16,4],[4,5,18,2],[4,6,18,4]]],["إيناس",[[0,2,0,5],[0,3,0,5],[0,5,12,5],[0,6,12,5],[1,2,9,5],[1,3,9,5],[1,5,0,5],[1,6,0,5],[2,1,12,5],[2,2,12,5],[2,4,0,5],[2,5,9,5],[2,6,9,5],[3,1,12,5],[3,2,12,5],[3,6,9,5],[4,1,12,5],[4,2,9,5],[4,3,9,5],[4,4,0,5],[4,5,0,5]]],["إيمان خالد",[[0,3,2,5],[0,5,1,5],[0,6,1,5],[1,1,1,5],[1,2,1,5],[1,3,3,5],[1,4,2,5],[1,5,2,5],[2,1,2,5],[2,2,2,5],[2,5,3,5],[2,6,3,5],[3,1,1,5],[3,2,1,5],[3,4,3,5],[3,5,3,5],[4,2,2,5],[4,3,2,5],[4,4,1,5],[4,5,3,5],[4,6,3,5]]],["شهد علي",[[0,1,5,5],[0,2,5,5],[0,4,4,5],[0,5,4,5],[1,2,6,5],[1,3,6,5],[1,4,5,5],[1,5,5,5],[1,6,4,5],[2,2,6,5],[2,3,6,5],[2,6,5,5],[3,1,6,5],[3,2,4,5],[3,3,4,5],[3,5,5,5],[3,6,5,5],[4,2,4,5],[4,3,4,5],[4,4,6,5],[4,5,6,5]]],["منال تكال",[[0,2,11,5],[0,3,11,5],[0,4,7,5],[0,5,10,5],[0,6,10,5],[1,3,7,5],[1,4,10,5],[1,5,10,5],[1,6,11,5],[2,1,7,5],[2,2,7,5],[2,5,10,5],[2,6,10,5],[3,1,10,5],[3,3,7,5],[3,4,11,5],[3,5,11,5],[3,6,7,5],[4,3,7,5],[4,4,11,5],[4,5,11,5]]],["ندى رمضان",[[0,1,15,5],[0,2,15,5],[0,4,16,5],[0,5,16,5],[1,1,15,5],[1,2,15,5],[1,4,16,5],[1,5,16,5],[1,6,14,5],[2,1,14,5],[2,2,14,5],[2,4,15,5],[3,2,15,5],[3,3,15,5],[3,4,16,5],[3,5,14,5],[3,6,14,5],[4,1,14,5],[4,2,14,5],[4,5,16,5],[4,6,16,5]]],["مريم أحمد",[[0,1,17,5],[0,2,18,5],[0,3,18,5],[0,5,13,5],[0,6,13,5],[1,1,13,5],[1,2,17,5],[1,3,17,5],[1,4,18,5],[1,5,18,5],[2,1,17,5],[2,2,17,5],[2,3,18,5],[2,5,13,5],[2,6,13,5],[3,1,17,5],[3,2,17,5],[3,4,18,5],[3,5,18,5],[4,2,13,5],[4,3,13,5]]],["ناريمان حمدي",[[0,2,8,5],[1,2,8,5],[2,2,8,5],[3,1,8,5],[3,3,8,5],[4,1,8,5],[4,2,8,5]]],["شهد محمد",[[0,2,6,3],[0,4,14,3],[0,6,8,3],[1,1,17,3],[1,3,18,3],[1,4,12,3],[1,6,3,3],[2,3,11,3],[2,4,4,3],[2,5,7,3],[3,2,2,3],[3,3,16,3],[3,4,9,3],[3,5,0,3],[3,6,13,3],[4,1,10,3],[4,4,15,3],[4,5,5,3],[4,6,1,3]]],["بسمة محمد",[[0,1,18,1],[0,2,10,1],[0,3,14,1],[0,6,7,1],[1,1,8,1],[1,2,11,1],[1,3,12,1],[1,5,14,1],[1,6,16,1],[2,1,13,1],[2,3,8,1],[2,5,11,1],[2,6,15,1],[3,1,16,1],[3,2,10,1],[3,3,18,1],[3,5,13,1],[3,6,17,1],[4,1,17,1],[4,3,12,1],[4,5,7,1],[4,6,15,1]]],["رضوى أحمد",[[0,1,9,1],[0,2,4,1],[0,3,1,1],[0,4,6,1],[0,5,3,1],[0,6,2,1],[2,1,9,1],[2,2,5,1],[2,3,0,1],[2,5,4,1],[2,6,1,1],[4,1,3,1],[4,2,0,1],[4,3,6,1],[4,5,2,1],[4,6,5,1]]],["هدير أحمد",[[0,1,1,0],[0,2,2,0],[0,4,0,0],[0,5,7,0],[1,1,2,0],[1,3,1,0],[1,4,0,0],[1,6,7,0],[2,1,1,0],[2,3,2,0],[2,4,7,0],[2,5,0,0],[3,1,2,0],[3,4,0,0],[3,5,7,0],[3,6,1,0],[4,1,1,0],[4,3,0,0],[4,4,2,0],[4,6,7,0]]],["إسراء صلاح",[[0,1,3,0],[0,6,4,0],[1,1,3,0],[1,5,4,0],[2,3,4,0],[2,4,3,0],[3,1,4,0],[3,3,3,0],[4,1,4,0],[4,4,3,0]]],["أحمد عبد المنعم",[[0,1,12,0],[0,2,14,0],[0,3,13,0],[0,5,15,0],[1,1,12,0],[1,2,13,0],[1,3,15,0],[1,4,14,0],[2,1,15,0],[2,3,14,0],[2,4,13,0],[2,6,12,0],[3,1,15,0],[3,3,14,0],[3,4,13,0],[3,6,12,0],[4,1,13,0],[4,3,14,0],[4,5,15,0],[4,6,12,0]]],["شهد عمر",[[0,1,16,0],[0,3,16,0],[0,4,17,0],[0,5,17,0],[0,6,18,0],[2,1,16,0],[2,3,16,0],[2,4,17,0],[2,5,18,0],[2,6,18,0],[4,1,16,0],[4,2,17,0],[4,3,18,0],[4,4,18,0],[4,6,17,0]]],["إيمان محمد",[[0,1,8,0],[0,2,9,0],[0,3,10,0],[0,4,11,0],[1,1,9,0],[1,3,10,0],[1,4,8,0],[1,5,11,0],[2,1,8,0],[2,2,9,0],[2,3,10,0],[2,4,11,0],[3,1,11,0],[3,3,10,0],[3,4,8,0],[3,5,9,0],[4,1,9,0],[4,3,11,0],[4,4,8,0],[4,5,10,0]]],["هاجر محمود",[[0,3,6,0],[0,4,5,0],[1,1,6,0],[1,3,5,0],[2,1,6,0],[2,3,5,0],[3,3,5,0],[3,4,6,0],[4,1,5,0],[4,2,6,0]]]],"S":["إنجليزي","بدني","توكاتسو","حاسب","دين","رياضيات","عربي"],"C":["1/1","1/2","1/3","1/4","1/5","1/6","1/7","2/1","2/2","2/3","2/4","2/5","2/6","3/1","3/2","3/3","3/4","3/5","3/6"],"P":[[480,525],[525,570],[570,615],[640,690],[690,740],[740,790]],"B":[615,640],"BA":3}};
+const ORIG_SEC=JSON.parse(JSON.stringify(SEC));
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"],PN=["","أولى","تانية","تالتة","رابعة","خامسة","سادسة"],SECN={u:"الصفوف العليا",l:"الصفوف الصغرى"};
+const FULLP={u:7,l:6};
+const SUB_HUES=[225,165,268,195,35,330,142,20,290,180];
+const $=id=>document.getElementById(id);
+const ic=(p,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-3px;flex-shrink:0">${p}</svg>`;
+const IC={
+  clip:ic(`<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>`,18),
+  sun:ic(`<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`,16),
+  moon:ic(`<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`,16),
+  auto:ic(`<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 8l4-4"/><path d="M12 13l5-5"/><path d="M12 18l4-4"/>`,16),
+  gear:ic(`<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>`,16),
+  users:ic(`<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,19),
+  clock:ic(`<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>`,19),
+  swap:ic(`<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>`,19),
+  grid:ic(`<rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>`,19),
+  search:ic(`<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`,19),
+  up:ic(`<path d="m18 15-6-6-6 6"/>`,18),
+  down:ic(`<path d="m6 9 6 6 6-6"/>`,18),
+  cup:ic(`<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>`,14),
+  timer:ic(`<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/>`,14),
+  edit:ic(`<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>`,14),
+  msg:ic(`<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>`,14),
+  copy:ic(`<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`,14),
+  share:ic(`<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>`,14),
+  userPlus:ic(`<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>`,14),
+  link:ic(`<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>`,14),
+  shield:ic(`<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>`,14),
+  lock:ic(`<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,16),
+  unlock:ic(`<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>`,16),
+  pin:ic(`<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>`,14),
+  asst:ic(`<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>`,18),
+  phone:ic(`<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>`,14)
+};
+
+const gname=c=>PN[+c[0]]+(c.includes("ع")?" إعدادي":" ابتدائي");
+const norm=s=>String(s||"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\u064B-\u065F]/g,"").trim();
+const HU=s=>{const i=D.S.indexOf(s);if(i>=0)return SUB_HUES[i%SUB_HUES.length];return([...String(s)].reduce((a,c)=>a+c.charCodeAt(0)*31,0))%360};
+const hm=m=>{const h=Math.floor(m/60);return(h>12?h-12:h)+":"+String(m%60).padStart(2,"0")};
+const fd=x=>x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate();
+const lj=(k,v)=>{try{const r=localStorage.getItem(k);return r!==null?JSON.parse(r):v}catch(e){return v}};
+const sj=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const CAP=24;
+let weekOffset=0,anim=0,gotop=0,cs="u",D=SEC.u,tab="w",sd=0,sp=1,follow=true,absent={},att={},asg={},exempt=[],statMode="w",rMode="assign";
+let MAXD=Math.max(1,Math.min(4,+lj("maxd-v1",1)||1));
+const SCHED_VER="2026-11-22";
+let schedOv=lj("sched-ov-v1",{});
+if(lj("sched-ver","")!==SCHED_VER){schedOv={};sj("sched-ov-v1",{});sj("sched-ver",SCHED_VER)}
+let dutyOv=lj("duty-v1",{});
+const DEF_PHONES={};
+let phones=Object.assign({},DEF_PHONES,lj("phones-v1",{}));
+const getPh=n=>phones[n]||"";
+const callBtn=n=>{const p=getPh(n);return p?`<a class="mn ok sm" href="tel:${p}" title="اتصال بـ ${n}">${IC.phone}</a>`:""};
+let theme=lj("theme-v1","auto"),syncUrl=lj("sync-url-v1","https://helper-1e095-default-rtdb.firebaseio.com").replace(/\/+$/,"");
+let locked=!!lj("lock-v1",false);
+let waSig=lj("wa-sig-v1","");
+const DEF_WA="السلام عليكم أ/ {البديل}، برجاء تغطية حصة احتياطي ({الحصة}) الساعة {الوقت} في فصل {الفصل} ({المادة}) بدل أ/ {الأساسي}. شكرًا لحضرتك.";
+let waTpl=lj("wa-tpl-v1",DEF_WA);
+function applyLock(){
+  const b=$("lck");
+  if(!b)return;
+  b.innerHTML=locked?IC.lock:IC.unlock;
+  b.classList.toggle("lck",locked);
+  b.title=locked?"مقفول (اضغط لفتح التعديل)":"مفتوح (اضغط لقفل التعديل)";
+}
+let undoSnap=null,toastTm=null;
+function snap(){
+  undoSnap={sd,cs,abs:JSON.parse(JSON.stringify(absent)),asgU:lj("asg2-u-"+fd(dateOf(sd)),{}),asgL:lj("asg2-l-"+fd(dateOf(sd)),{}),att:JSON.parse(JSON.stringify(att))};
+}
+function doUndo(){
+  if(!undoSnap)return;
+  const s=undoSnap;undoSnap=null;
+  sj("abs2-u-"+fd(dateOf(s.sd)),s.abs);
+  sj("abs2-l-"+fd(dateOf(s.sd)),s.abs);
+  sj("asg2-u-"+fd(dateOf(s.sd)),s.asgU);
+  sj("asg2-l-"+fd(dateOf(s.sd)),s.asgL);
+  sj("att2-"+fd(dateOf(s.sd)),s.att||{});
+  load();render();toast("تم التراجع ✓");
+}
+
+function applyTheme(){
+  const r=document.documentElement;
+  if(theme==="dark"||theme==="light")r.setAttribute("data-theme",theme);
+  else r.removeAttribute("data-theme");
+  const isDark=theme==="dark"||(theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches);
+  $("thm").innerHTML=theme==="auto"?IC.auto:(isDark?IC.sun:IC.moon);
+}
+applyTheme();applyLock();$("apptitle").innerHTML=IC.clip+` الإشراف <span id="sdot" class="sdot" style="display:${syncUrl?"inline-block":"none"}" title="حالة المزامنة"></span>`;$("cfg").innerHTML=IC.gear;$("hdhide").innerHTML=ic(`<path d="m18 15-6-6-6 6"/>`,14)+" إخفاء الهيدر";
+
+function baseWS(){const TD=new Date(),g0=TD.getDay();return new Date(TD.getFullYear(),TD.getMonth(),TD.getDate()-g0+(g0>=5?7:0))}
+function dateOf(d){const ws=baseWS(),x=new Date(ws);x.setDate(ws.getDate()+weekOffset*7+d);return x}
+
+function applyOverrides(){
+  ["u","l"].forEach(sc=>{
+    SEC[sc].T=JSON.parse(JSON.stringify(ORIG_SEC[sc].T));
+    const ov=schedOv[sc]||{};
+    Object.entries(ov).forEach(([k,val])=>{
+      const [d,p,ci]=k.split("|").map(Number);
+      SEC[sc].T.forEach(t=>{t[1]=t[1].filter(r=>!(r[0]==d&&r[1]==p&&r[2]==ci))});
+      if(val&&val.n){
+        let t=SEC[sc].T.find(x=>x[0]==val.n);
+        if(!t){t=[val.n,[]];SEC[sc].T.push(t)}
+        t[1].push([d,p,ci,val.si]);
+      }
+    });
+  });
+}
+applyOverrides();
+
+const kAtt=()=>"att2-"+fd(dateOf(sd)),kAbs=c=>"abs2-"+c+"-"+fd(dateOf(sd)),kAsg=d=>"asg2-"+cs+"-"+fd(dateOf(d));
+function load(){
+  D=SEC[cs];
+  absent=Object.assign({},lj(kAbs("u"),{}),lj(kAbs("l"),{}));
+  asg=lj(kAsg(sd),{});
+  att=lj(kAtt(),{});
+  exempt=[...new Set(lj("ex-u",[]).concat(lj("ex-l",[])))];
+}
+let pushTm=null,lastPushAt=0,lastDayJson="",lastMetaJson="";
+function setSyncDot(st){const d=$("sdot");if(!d)return;d.className="sdot"+(st=="ok"?" ok":(st=="err"?" err":""))}
+function cloudPush(metaToo=false){
+  if(!syncUrl)return;
+  lastPushAt=Date.now();
+  clearTimeout(pushTm);
+  const dk=fd(dateOf(sd));
+  pushTm=setTimeout(async()=>{
+    try{
+      const dayObj={abs:absent,asgU:lj("asg2-u-"+dk,{}),asgL:lj("asg2-l-"+dk,{}),att:lj("att2-"+dk,{}),ts:Date.now()};
+      const r1=await fetch(`${syncUrl}/ishraf/days/${dk}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(dayObj)});
+      if(metaToo){
+        const metaObj={ex:exempt,duty:dutyOv,schedOv,schedVer:SCHED_VER,maxd:MAXD,phones,ts:Date.now()};
+        await fetch(`${syncUrl}/ishraf/meta.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(metaObj)});
+      }
+      setSyncDot(r1.ok?"ok":"err");
+    }catch(e){setSyncDot("err")}
+  },350);
+}
+async function cloudPull(force=false){
+  if(!syncUrl)return;
+  if(!force&&Date.now()-lastPushAt<2500)return;
+  const dk=fd(dateOf(sd));
+  try{
+    const [rd,rm]=await Promise.all([
+      fetch(`${syncUrl}/ishraf/days/${dk}.json?t=${Date.now()}`),
+      fetch(`${syncUrl}/ishraf/meta.json?t=${Date.now()}`)
+    ]);
+    if(!rd.ok){setSyncDot("err");return}
+    setSyncDot("ok");
+    const dObj=await rd.json(),mObj=rm.ok?await rm.json():null;
+    let changed=false;
+    if(dObj&&typeof dObj==="object"){
+      const dj=JSON.stringify({a:dObj.abs||{},u:dObj.asgU||{},l:dObj.asgL||{},t:dObj.att||{}});
+      if(dj!==lastDayJson){
+        lastDayJson=dj;
+        sj("abs2-u-"+dk,dObj.abs||{});sj("abs2-l-"+dk,dObj.abs||{});
+        sj("asg2-u-"+dk,dObj.asgU||{});sj("asg2-l-"+dk,dObj.asgL||{});sj("att2-"+dk,dObj.att||{});
+        changed=true;
+      }
+    }
+    if(mObj&&typeof mObj==="object"){
+      const mj=JSON.stringify({e:mObj.ex||[],d:mObj.duty||{},s:mObj.schedOv||{},m:mObj.maxd||1,p:mObj.phones||{}});
+      if(mj!==lastMetaJson){
+        lastMetaJson=mj;
+        exempt=mObj.ex||[];sj("ex-u",exempt);sj("ex-l",exempt);
+        dutyOv=mObj.duty||{};sj("duty-v1",dutyOv);cloudPush(true);
+        if(mObj.schedVer===SCHED_VER){schedOv=mObj.schedOv||{};sj("sched-ov-v1",schedOv)}
+        if(mObj.phones){phones=Object.assign({},DEF_PHONES,mObj.phones);sj("phones-v1",phones)}
+        if(mObj.maxd){MAXD=Math.max(1,Math.min(4,+mObj.maxd||1));sj("maxd-v1",MAXD)}
+        applyOverrides();
+        changed=true;
+      }
+    }
+    if(changed){load();render()}
+  }catch(e){setSyncDot("err")}
+}
+const saveAbs=()=>{sj(kAbs("u"),absent);sj(kAbs("l"),absent);cloudPush(false)},saveA=()=>{sj(kAsg(sd),asg);cloudPush(false)},saveEx=()=>{sj("ex-u",exempt);sj("ex-l",exempt);cloudPush(true)};
+const saveAtt=()=>{sj(kAtt(),att);cloudPush(false)};
+const nowStr=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const fmtT=s=>{const[a,b]=String(s).split(":").map(Number);return (a%12||12)+":"+String(b).padStart(2,"0")+" "+(a<12?"ص":"م")};
+const OSC=()=>cs=="u"?"l":"u",twin=i=>{const t=SEC[OSC()].T.find(x=>x[0]==D.T[i][0]);return t?t[1]:[]};
+const NP=()=>D.P.length,quota=i=>D.T[i][1].length+twin(i).length,dayL=(i,d)=>D.T[i][1].filter(r=>r[0]==d).length+twin(i).filter(r=>r[0]==d).length;
+
+/* غياب كامل أو جزئي */
+function isAbs(n,p){
+  const v=absent[n];
+  if(!v)return false;
+  if(v===1||v===true)return true;
+  if(Array.isArray(v))return p===undefined?v.length>0:v.includes(p);
+  if(typeof v==="object"){
+    const arr=v[cs];
+    return p===undefined?((v.u&&v.u.length)||(v.l&&v.l.length)):(Array.isArray(arr)&&arr.includes(p));
+  }
+  return false;
+}
+function absLabel(n){
+  const v=absent[n];
+  if(!v)return"";
+  if(v===1||v===true)return"غايب";
+  if(typeof v==="object"){
+    const arr=v[cs]||[];
+    return arr.length?`غايب (${arr.join("،")})`:"غايب جزئي";
+  }
+  return"غايب";
+}
+
+function otherBusy(n,d,p){
+  const oc=OSC(),o=SEC[oc],a=D.P[p-1];if(!a)return false;
+  const ov=q=>{const r=o.P[q-1];return r&&r[0]<a[1]&&r[1]>a[0]};
+  const t=o.T.find(x=>x[0]==n);
+  if(t&&t[1].some(r=>r[0]==d&&ov(r[1])))return true;
+  return Object.entries(lj("asg2-"+oc+"-"+fd(dateOf(d)),{})).some(([k,v])=>v==n&&ov(+k.split("|")[0]));
+}
+const daySubs=n=>Object.values(asg).concat(Object.values(lj("asg2-"+OSC()+"-"+fd(dateOf(sd)),{}))).filter(v=>v==n).length;
+
+function wk(){
+  const c={};
+  for(let d=0;d<5;d++){
+    const o=d==sd?asg:lj(kAsg(d),{}),p=lj("asg2-"+OSC()+"-"+fd(dateOf(d)),{});
+    Object.values(o).concat(Object.values(p)).forEach(n=>c[n]=(c[n]||0)+1);
+  }
+  return c;
+}
+
+/* إحصائية تراكمية آخر 30 يوم من localStorage */
+function cumSubs(daysBack=30){
+  const c={},cutoff=new Date();cutoff.setDate(cutoff.getDate()-daysBack);
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(!k||!k.startsWith("asg2-"))continue;
+      const parts=k.split("-");
+      if(parts.length<5)continue;
+      const dt=new Date(+parts[2],+parts[3]-1,+parts[4]);
+      if(dt>=cutoff){
+        const obj=lj(k,{});
+        Object.values(obj).forEach(n=>{if(n)c[n]=(c[n]||0)+1});
+      }
+    }
+  }catch(e){}
+  return c;
+}
+
+const subsAt=p=>Object.entries(asg).filter(([k,v])=>k.startsWith(p+"|")&&!isAbs(v,p)).map(([k,v])=>({c:k.split("|")[1],n:v}));
+function slot(d,p){
+  const w=[],f=[];
+  D.T.forEach(([n,e],i)=>{
+    const x=e.find(r=>r[0]==d&&r[1]==p);
+    x?w.push({i,n,ci:x[2],c:D.C[x[2]],s:D.S[x[3]]}):otherBusy(n,d,p)||f.push({i,n});
+  });
+  w.sort((a,b)=>a.ci-b.ci);
+  return{w,f};
+}
+function needs(p){
+  const o=[];
+  D.T.forEach(([n,e])=>{
+    if(!isAbs(n,p))return;
+    const x=e.find(r=>r[0]==sd&&r[1]==p);
+    if(x)o.push({ci:x[2],c:D.C[x[2]],n,s:D.S[x[3]],k:p+"|"+D.C[x[2]]});
+  });
+  return o.sort((a,b)=>a.ci-b.ci);
+}
+
+function streakAt(i,d,p){
+  const ps=new Set(D.T[i][1].filter(r=>r[0]==d).map(r=>r[1]));
+  Object.entries(asg).forEach(([k,v])=>{if(v==D.T[i][0])ps.add(+k.split("|")[0])});
+  let st=1,q=p-1;while(ps.has(q)){st++;q--}q=p+1;while(ps.has(q)){st++;q++}
+  return st;
+}
+function cands(p,ci,subName){
+  const ws=wk(),cm=cumSubs(30),busy=new Set(subsAt(p).map(x=>x.n)),subI=subName?D.S.indexOf(subName):-1;
+  return slot(sd,p).f.filter(x=>!isAbs(x.n,p)&&!exempt.includes(x.n)&&!busy.has(x.n)).map(x=>{
+    const q=quota(x.i),s=daySubs(x.n),w=ws[x.n]||0,tot=q+w,cum=cm[x.n]||0,fr=Math.max(0,NP()-dayL(x.i,sd)-s);
+    const lessons=D.T[x.i][1];
+    const sameC=(ci!==undefined)&&lessons.some(r=>r[2]==ci);
+    const sameS=(subI>=0)&&lessons.some(r=>r[3]==subI);
+    const stk=streakAt(x.i,sd,p);
+    return{n:x.n,q,w,tot,cum,s,fr,sameC,sameS,stk};
+  }).sort((a,b)=>(a.s>=MAXD)-(b.s>=MAXD)||(a.tot>=CAP)-(b.tot>=CAP)||a.tot-b.tot||a.s-b.s||(a.stk>=5)-(b.stk>=5)||((b.sameC?2:0)+(b.sameS?1:0))-((a.sameC?2:0)+(a.sameS?1:0))||b.fr-a.fr||a.n.localeCompare(b.n,"ar"));
+}
+
+function auto(p){
+  needs(p).forEach(x=>{
+    const v=asg[x.k];
+    if(v&&!isAbs(v,p)&&!exempt.includes(v))return;
+    const c=cands(p,x.ci,x.s).filter(y=>y.s<MAXD);
+    if(c.length)asg[x.k]=c[0].n;else delete asg[x.k];
+  });
+}
+function clean(){
+  let ch=0;
+  Object.keys(asg).forEach(k=>{
+    const p=+k.split("|")[0];
+    if(!needs(p).some(x=>x.k==k)||isAbs(asg[k],p)){delete asg[k];ch=1}
+  });
+  if(ch)saveA();
+}
+
+function nowInfo(){
+  const n=new Date(),g=n.getDay(),m=n.getHours()*60+n.getMinutes(),P=D.P,L=P[P.length-1][1],o={d:g<5?g:0,p:1,live:false,brk:false,left:0};
+  if(g<5&&m>=P[0][0]&&m<L){
+    o.live=true;
+    P.forEach((r,i)=>{if(m>=r[0]&&m<r[1]){o.p=i+1;o.left=r[1]-m}});
+    if(m>=D.B[0]&&m<D.B[1]){o.brk=true;o.p=D.BA+1;o.left=D.B[1]-m}
+  }else if(g<5&&m>=L)o.p=P.length;
+  return o;
+}
+function clk(){
+  const N=nowInfo();
+  $("clk").textContent=N.live?(N.brk?"البريك • "+N.left+" د":"حصة "+N.p+" • "+N.left+" د"):"خارج اليوم";
+  let p=0;if(N.live){const r=N.brk?D.B:D.P[N.p-1];p=Math.round((1-N.left/(r[1]-r[0]))*100)}
+  $("clk").style.setProperty("--p",p+"%");
+}
+const toast=(m,withUndo)=>{const t=$("toast");t.innerHTML=`<span>${m}</span>`+(withUndo?`<button id="ubtn">تراجع</button>`:"");t.classList.add("on");if(withUndo)$("ubtn").onclick=doUndo;clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove("on"),withUndo?5000:1800)};
+const sub1=i=>D.T[i][1].length?D.S[D.T[i][1][0][3]]:"بدون حصص";
+
+const waLink=(sub,p,c,s,orig)=>{
+  const pr=D.P[p-1];
+  let msg=(waTpl||DEF_WA)
+    .replace(/\{البديل\}/g,sub)
+    .replace(/\{الحصة\}/g,p)
+    .replace(/\{الوقت\}/g,hm(pr[0]))
+    .replace(/\{الفصل\}/g,c)
+    .replace(/\{المادة\}/g,s)
+    .replace(/\{الأساسي\}/g,orig);
+  if(waSig)msg+="\n"+waSig;
+  let pNum=getPh(sub).replace(/[^\d]/g,"");if(pNum.startsWith("01")&&pNum.length==11)pNum="2"+pNum;return `https://wa.me/${pNum}?text=`+encodeURIComponent(msg);
+};
+
+const row=(x,s)=>{
+  const a=isAbs(x.n,s),b=a&&asg[s+"|"+x.c],anyAbs=isAbs(x.n);
+  return`<div class="it ${a&&!b?"ab":""}" style="--h:${HU(x.s)}">
+    <div class="cls" data-cinfo="${cs}|${x.ci}"><b>${x.c}</b><small>${gname(x.c)}</small></div>
+    <div class="mid">
+      ${b?`<b data-tinfo="${b}">${b}</b><span class="tg g">احتياطي</span><span class="tg" data-tinfo="${x.n}">بدل: ${x.n}</span>`:`<b data-tinfo="${x.n}">${x.n}</b>${anyAbs?`<span class="tg r" data-absdlg="${x.n}" style="cursor:pointer">${absLabel(x.n)}</span>`:""}`}
+      <br><span class="cp">${x.s}</span>
+    </div>
+    <div class="bt">
+      <div class="bt-row">
+        <button class="mn ${anyAbs?"":"red"}" data-a="${x.n}">${anyAbs?"حضر":"غايب"}</button>
+        <button class="mn sm" data-absdlg="${x.n}" title="غياب جزئي">${IC.timer}</button>${callBtn(b||x.n)}
+      </div>
+    </div>
+  </div>`;
+};
+
+
+function teacherNowStatus(n){
+  const now=new Date(),g=now.getDay(),m=now.getHours()*60+now.getMinutes();
+  const liveDay=g<5?g:null;
+  if(liveDay!==null){
+    const dStr=fd(new Date(now.getFullYear(),now.getMonth(),now.getDate()));
+    const abToday=Object.assign({},lj("abs2-u-"+dStr,{}),lj("abs2-l-"+dStr,{}));
+    const checkLive=(sc)=>{
+      const S=SEC[sc],P=S.P;
+      if(m<P[0][0]||m>=P[P.length-1][1])return null;
+      if(m>=S.B[0]&&m<S.B[1])return{cls:"y",txt:`الآن: وقت البريك (${SECN[sc]})`};
+      let lp=0;P.forEach((r,i)=>{if(m>=r[0]&&m<r[1])lp=i+1});
+      if(!lp)return null;
+      const v=abToday[n];
+      if(v===1||v===true||(v&&typeof v==="object"&&Array.isArray(v[sc])&&v[sc].includes(lp)))return{cls:"r",txt:`الآن (حصة ${lp}): غايب`};
+      const t=S.T.find(x=>x[0]==n),les=t&&t[1].find(r=>r[0]==liveDay&&r[1]==lp);
+      if(les)return{cls:"",txt:`حاليًا في فصل ${S.C[les[2]]} (${S.S[les[3]]}) • ${SECN[sc]}`};
+      const asgToday=lj("asg2-"+sc+"-"+dStr,{});
+      const subEntry=Object.entries(asgToday).find(([k,val])=>val==n&&+k.split("|")[0]==lp);
+      if(subEntry)return{cls:"ok",txt:`حاليًا احتياطي في فصل ${subEntry[0].split("|")[1]} • ${SECN[sc]}`};
+      return{cls:"ok",txt:`فاضي حاليًا (حصة ${lp} ${SECN[sc]})`};
+    };
+    const rU=checkLive("u"),rL=checkLive("l");
+    if(rU&&rU.cls!=="ok")return rU;
+    if(rL&&rL.cls!=="ok")return rL;
+    if(rU||rL)return rU||rL;
+  }
+  const slotLbl=`${DAYS[sd]} حصة ${sp}`;
+  if(isAbs(n,sp))return{cls:"r",txt:`${slotLbl}: غايب`};
+  const checkSel=(sc)=>{
+    const S=SEC[sc],t=S.T.find(x=>x[0]==n),les=t&&t[1].find(r=>r[0]==sd&&r[1]==sp);
+    if(les)return`${S.C[les[2]]} (${S.S[les[3]]})`;
+    const asgSel=sc==cs?asg:lj("asg2-"+sc+"-"+fd(dateOf(sd)),{});
+    const subE=Object.entries(asgSel).find(([k,val])=>val==n&&+k.split("|")[0]==sp);
+    return subE?`احتياطي في ${subE[0].split("|")[1]}`:null;
+  };
+  const sU=checkSel("u"),sL=checkSel("l");
+  if(sU)return{cls:"",txt:`${slotLbl}: في فصل ${sU}`};
+  if(sL)return{cls:"",txt:`${slotLbl}: في فصل ${sL}`};
+  return{cls:"ok",txt:`${slotLbl}: فاضي`};
+}
+
+
+function teacherCardHtml(n){
+  const tu=SEC.u.T.find(t=>t[0]==n),tl=SEC.l.T.find(t=>t[0]==n),qt=(tu?tu[1].length:0)+(tl?tl[1].length:0);
+  const subs=[...new Set([...(tu?tu[1].map(x=>SEC.u.S[x[3]]):[]),...(tl?tl[1].map(x=>SEC.l.S[x[3]]):[])])];
+  const mainSub=subs[0]||"-";
+  const renderTbl=(list,secObj,label)=>{
+    const np=secObj.P.length;
+    let t=(label?`<div class="gt" style="margin:8px 0 4px">${label}</div>`:"")+`<div class="stbl-wrap"><table class="stbl"><thead><tr><th>اليوم</th>${Array.from({length:np},(_,i)=>`<th>${i+1}</th>`).join("")}</tr></thead><tbody>`;
+    DAYS.forEach((nm,di)=>{
+      t+=`<tr><td class="day ${di==sd?"tdy":""}">${nm}</td>`;
+      for(let p=1;p<=np;p++){
+        const x=list.find(r=>r[0]==di&&r[1]==p);
+        const isNow=(di==sd&&p==sp);
+        if(x){
+          const sb=secObj.S[x[3]],cl=secObj.C[x[2]];
+          t+=`<td class="scell busy ${isNow?"now":""}" style="--h:${HU(sb)}">${cl}<small>${sb}</small></td>`;
+        }else{
+          t+=`<td class="scell ${isNow?"now":""}">—</td>`;
+        }
+      }
+      t+=`</tr>`;
+    });
+    return t+`</tbody></table></div>`;
+  };
+  const st=teacherNowStatus(n);
+  let b=`<div class="tcard" style="--h:${HU(mainSub)};margin:0">
+    <div class="tcard-h">
+      <div class="av">${n[0]}</div>
+      <div class="mid">
+        <b>${n}</b>${isAbs(n)?`<span class="tg r">${absLabel(n)}</span>`:""}
+        <br>${subs.map(s=>`<span class="cp" style="--h:${HU(s)}">${s}</span>`).join("")}<span class="tg">نصاب ${qt}</span>${tu&&tl?`<span class="tg g">عليا + صغرى</span>`:""}
+      </div>
+      <div class="bt-row">${callBtn(n)}<button class="mn sm" data-phed="${n}" title="تعديل الرقم">${IC.phone}</button><button class="mn sm" data-cpt="${n}" title="نسخ الجدول">${IC.copy}</button></div>
+    </div>
+    <div class="nowbar ${st.cls}">${IC.pin}<span>${st.txt}</span></div>`;
+  if(tu)b+=renderTbl(tu[1],SEC.u,tl?"الصفوف العليا":"");
+  if(tl)b+=renderTbl(tl[1],SEC.l,tu?"الصفوف الصغرى":"");
+  return b+`</div>`;
+}
+
+function showClassModal(sc,ci){
+  const S=SEC[sc],c=S.C[ci],np=S.P.length;
+  let t=`<div class="stbl-wrap"><table class="stbl"><thead><tr><th>اليوم</th>${Array.from({length:np},(_,i)=>`<th>${i+1}</th>`).join("")}</tr></thead><tbody>`;
+  DAYS.forEach((nm,di)=>{
+    t+=`<tr><td class="day ${di==sd?"tdy":""}">${nm}</td>`;
+    for(let p=1;p<=np;p++){
+      let found=null;
+      for(const tr of S.T){
+        const r=tr[1].find(x=>x[0]==di&&x[1]==p&&x[2]==ci);
+        if(r){found={n:tr[0],s:S.S[r[3]]};break}
+      }
+      const isNow=(sc==cs&&di==sd&&p==sp);
+      if(found){
+        const shortN=found.n.split(" ").slice(0,2).join(" ");
+        t+=`<td class="scell busy ${isNow?"now":""}" style="--h:${HU(found.s)}">${found.s}<small>${shortN}</small></td>`;
+      }else{
+        t+=`<td class="scell ${isNow?"now":""}">—</td>`;
+      }
+    }
+    t+=`</tr>`;
+  });
+  t+=`</tbody></table></div>`;
+  openModal(`<div class="mdl-h"><h3>جدول فصل ${c} (${gname(c)})</h3><div class="bt-row"><button class="mn sm" id="cpcBtn">${IC.copy} نسخ</button><button class="mn sm" onclick="closeModal()">✕</button></div></div>${t}`);
+  $("cpcBtn").onclick=()=>{
+    const txt=`📅 جدول فصل ${c} (${SECN[sc]})\n`+DAYS.map((nm,di)=>{
+      const row=[];
+      for(let p=1;p<=np;p++){
+        let found=null;
+        for(const tr of S.T){const r=tr[1].find(x=>x[0]==di&&x[1]==p&&x[2]==ci);if(r){found=`${p}:${S.S[r[3]]}(${tr[0]})`;break}}
+        if(found)row.push(found);
+      }
+      return`${nm}: ${row.join(" • ")||"-"}`;
+    }).join("\n");
+    navigator.clipboard.writeText(txt).then(()=>toast("تم نسخ جدول الفصل ✓")).catch(()=>prompt("انسخ:",txt));
+  };
+}
+
+function crossCands(p){
+  const oc=OSC(),O=SEC[oc],a=D.P[p-1];if(!a)return[];
+  const inCur=new Set(D.T.map(t=>t[0]));
+  const busyCur=new Set(subsAt(p).map(x=>x.n));
+  const asgO=lj("asg2-"+oc+"-"+fd(dateOf(sd)),{});
+  const ov=q=>{const r=O.P[q-1];return r&&r[0]<a[1]&&r[1]>a[0]};
+  return O.T.filter(([n,e])=>{
+    if(inCur.has(n)||busyCur.has(n)||exempt.includes(n)||isAbs(n))return false;
+    if(e.some(r=>r[0]==sd&&ov(r[1])))return false;
+    if(Object.entries(asgO).some(([k,v])=>v==n&&ov(+k.split("|")[0])))return false;
+    return true;
+  }).map(([n,e])=>({n,q:e.length})).sort((x,y)=>x.q-y.q||x.n.localeCompare(y.n,"ar"));
+}
+
+function showTeacherModal(n){
+  openModal(`<div class="mdl-h"><h3>جدول المعلم</h3><button class="mn sm" onclick="closeModal()">✕</button></div>${teacherCardHtml(n)}`);
+}
+
+
+const GEN_SUP=[
+  ["عبدالفتاح محمد"],
+  ["محمد سعيد"],
+  ["عبدالرازق فرج"],
+  ["محمد أحمد"],
+  ["أسماء"]
+];
+function teacherDayCnt(n,d){
+  const tu=SEC.u.T.find(t=>t[0]==n),tl=SEC.l.T.find(t=>t[0]==n);
+  return (tu?tu[1].filter(r=>r[0]==d).length:0)+(tl?tl[1].filter(r=>r[0]==d).length:0);
+}
+function teacherTotalQ(n){
+  const tu=SEC.u.T.find(t=>t[0]==n),tl=SEC.l.T.find(t=>t[0]==n);
+  return (tu?tu[1].length:0)+(tl?tl[1].length:0);
+}
+function teacherSubName(n){
+  const tu=SEC.u.T.find(t=>t[0]==n),tl=SEC.l.T.find(t=>t[0]==n);
+  return (tu&&tu[1].length)?SEC.u.S[tu[1][0][3]]:((tl&&tl[1].length)?SEC.l.S[tl[1][0][3]]:"-");
+}
+function weekAssistants(){
+  const uNames=new Set(SEC.u.T.map(t=>t[0])),lNames=new Set(SEC.l.T.map(t=>t[0]));
+  const allT=[...new Set([...uNames,...lNames])];
+  const primSec=n=>{
+    const cu=(SEC.u.T.find(t=>t[0]==n)||[0,[]])[1].length,cl=(SEC.l.T.find(t=>t[0]==n)||[0,[]])[1].length;
+    return cu>=cl?"u":"l";
+  };
+  const usedCnt={};
+  const res=[];
+  for(let d=0;d<5;d++){
+    const gens=new Set(GEN_SUP[d]||[]);
+    const dayAbs=d==sd?absent:Object.assign({},lj("abs2-u-"+fd(dateOf(d)),{}),lj("abs2-l-"+fd(dateOf(d)),{}));
+    const pickSec=(secCode,alreadySet)=>{
+      return allT.filter(n=>primSec(n)==secCode&&!gens.has(n)&&!exempt.includes(n)&&!alreadySet.has(n)).map(n=>({
+        n,sec:secCode,
+        dc:teacherDayCnt(n,d),
+        q:teacherTotalQ(n),
+        u:usedCnt[n]||0,
+        ab:!!dayAbs[n]
+      })).sort((a,b)=>a.ab-b.ab||a.u-b.u||(a.q>=24)-(b.q>=24)||a.dc-b.dc||a.q-b.q||a.n.localeCompare(b.n,"ar")).slice(0,2);
+    };
+    const pickedSet=new Set();
+    const pU=pickSec("u",pickedSet);pU.forEach(x=>pickedSet.add(x.n));
+    const pL=pickSec("l",pickedSet);pL.forEach(x=>pickedSet.add(x.n));
+    const picked=[...pU,...pL];
+    picked.forEach(x=>{if(!x.ab)usedCnt[x.n]=(usedCnt[x.n]||0)+1});
+    res.push({d,gens:GEN_SUP[d]||[],asst:picked});
+  }
+  return res;
+}
+
+function render(){
+  load();clean();
+  const N=nowInfo();
+  if(follow&&weekOffset===0){sd=N.d;sp=N.p;load();clean()}
+  clk();
+
+  $("sec").innerHTML=Object.keys(SECN).map(k=>`<button data-s="${k}" class="${k==cs?"on":""}">${k=="u"?"العليا":"الصغرى"}</button>`).join("");
+  const d0=dateOf(0),d4=dateOf(4),wLbl=weekOffset===0?"الأسبوع الحالي":(weekOffset<0?`قبل ${Math.abs(weekOffset)} أسبوع`:`بعد ${weekOffset} أسبوع`);
+  $("wkbar").innerHTML=`<button data-wk="-1">‹ السابق</button><span>${d0.getDate()}/${d0.getMonth()+1} – ${d4.getDate()}/${d4.getMonth()+1} • ${wLbl}</span><div style="display:flex;gap:4px">${weekOffset!==0?`<button data-wk="0">الحالي</button>`:""}<button data-wk="1">التالي ›</button></div>`;
+
+  $("days").innerHTML=DAYS.map((x,i)=>{const t=dateOf(i);return`<button class="ch ${i==sd?"on":""}" data-d="${i}">${x}<small>${t.getDate()}/${t.getMonth()+1}</small></button>`}).join("");
+  let ph=`<button class="ch ${follow&&weekOffset===0?"on":""}" data-x="now">الآن</button>`;
+  D.P.forEach((r,i)=>{const k=i+1;ph+=`<button class="ch ${k==sp?"on":""} ${N.live&&!N.brk&&weekOffset===0&&sd==N.d&&k==N.p?"live":""}" data-p="${k}"><b>${k}</b></button>`;if(k==D.BA)ph+=`<span class="ch br">${IC.cup}</span>`});
+  $("pers").innerHTML=ph;
+
+  const{w,f}=slot(sd,sp),miss=sp<=FULLP[cs]?D.C.map((c,ci)=>({c,ci})).filter(o=>!w.some(x=>x.ci==o.ci)):[],sb=subsAt(sp),sn=sb.map(x=>x.n),nd=needs(sp),np=nd.filter(x=>!asg[x.k]).length;let npAll=0;for(let q=1;q<=NP();q++)npAll+=needs(q).filter(x=>!asg[x.k]).length;
+  const nw=w.filter(x=>!isAbs(x.n,sp)).length,nf=f.filter(x=>!isAbs(x.n,sp)&&!sn.includes(x.n)).length,na=D.T.filter(t=>isAbs(t[0])).length,pr=D.P[sp-1]||D.P[0];
+
+  $("st").innerHTML=`<button data-t="w" class="${tab=="w"?"on":""}"><b data-k2="w" data-v="${nw}">${nw}${miss.length?`<span style="font-size:10px;opacity:.7">/${D.C.length}</span>`:""}</b>شغالين</button><button data-t="f" class="${tab=="f"?"on":""}"><b data-k2="f" data-v="${nf}">${nf}</b>فاضيين</button><button data-t="a" class="${tab=="a"?"on":""}"><b data-k2="a" data-v="${na}">${na}</b>غايبين</button><button data-t="r" class="${np?"w":""} ${tab=="r"?"on":""}"><b data-k2="n" data-v="${np}">${np}</b>بديل</button>`;
+  $("sum").textContent=`${DAYS[sd]} • حصة ${sp} • ${nw} شغال • ${np} محتاج بديل ▾`;
+  const hdOff=hd.classList.contains("hide");
+  $("nav").innerHTML=[["w",IC.users,"شغالين",0],["f",IC.clock,"فاضيين",0],["r",IC.swap,"احتياطي",npAll],["c",IC.grid,"الفصول",0],["m",IC.asst,"المساعدون",0],["s",IC.search,"بحث",0]].map(([k,i,t,b])=>`<button data-t="${k}" class="${k==tab?"on":""}"><i>${i}</i>${t}${b?`<span class="bdg">${b}</span>`:""}</button>`).join("")+(tab!="s"?`<button class="tog" data-htog="1"><i>${hdOff?IC.down:IC.up}</i>${hdOff?"إظهار":"إخفاء"}</button>`:"");
+
+  let h="";
+  const dutyBar=()=>{
+    const d=dutyOv[sd]||{};
+    const items=[["طابور",d.t],["بوابة",d.b],["فسحة",d.f],["انصراف",d.e]].filter(x=>x[1]);
+    return`<div class="duty"><div class="duty-items">${IC.shield} ${items.length?items.map(([k,v])=>`<span><b>${k}:</b> ${v}</span>`).join(""):"<span style='border:0;background:none;color:var(--mut)'>إشراف اليوم (طابور / بوابة / فسحة): غير مسجل</span>"}</div><button class="mn sm" data-duty="1">${IC.edit}</button></div>`;
+  };
+  if(tab=="a"){
+    const absList=[...new Set([...SEC.u.T,...SEC.l.T].map(t=>t[0]))].filter(n=>isAbs(n)).sort((a,b)=>a.localeCompare(b,"ar"));
+    h+=`<div class="gt" style="margin-top:6px"><span>الغائبون اليوم (${DAYS[sd]} ${dateOf(sd).getDate()}/${dateOf(sd).getMonth()+1})</span><button class="mn sm" data-bulk="1">${IC.userPlus} حضور وغياب الصبح</button></div>`;
+    h+=absList.length?absList.map(n=>{
+      const tu=SEC.u.T.find(t=>t[0]==n),tl=SEC.l.T.find(t=>t[0]==n);
+      const cntU=tu?tu[1].filter(r=>r[0]==sd).length:0,cntL=tl?tl[1].filter(r=>r[0]==sd).length:0;
+      const subName=tu&&tu[1].length?SEC.u.S[tu[1][0][3]]:(tl&&tl[1].length?SEC.l.S[tl[1][0][3]]:"-");
+      const secTags=(cntU?`<span class="tg">عليا: ${cntU} حصة</span>`:"")+(cntL?`<span class="tg">صغرى: ${cntL} حصة</span>`:"");
+      return`<div class="it" style="--h:${HU(subName)}">
+        <div class="av">${n[0]}</div>
+        <div class="mid">
+          <b data-tinfo="${n}">${n}</b><span class="tg r" data-absdlg="${n}" style="cursor:pointer">${absLabel(n)}</span>
+          <br><span class="cp">${subName}</span>${secTags||`<span class="tg">بدون حصص اليوم</span>`}
+        </div>
+        <div class="bt">
+          <div class="bt-row">
+            <button class="mn ok" data-a="${n}">حضر</button>
+            <button class="mn sm" data-absdlg="${n}" title="تعديل الحصص">${IC.timer}</button>${callBtn(n)}
+          </div>
+        </div>
+      </div>`;
+    }).join(""):`<div class="box"><p class="mut" style="margin:0;text-align:center">مفيش مدرسين غايبين النهاردة.</p></div>`;
+    {
+      const allN=[...new Set([...SEC.u.T,...SEC.l.T].map(t=>t[0]))].sort((a,b)=>a.localeCompare(b,"ar"));
+      const pres=allN.filter(n=>att[n]).sort((a,b)=>att[a].localeCompare(att[b])||a.localeCompare(b,"ar"));
+      const unreg=allN.filter(n=>!att[n]&&!isAbs(n));
+      h+=`<div class="gt"><span>تقرير الحضور • ${pres.length} حاضر • ${absList.length} غائب • ${unreg.length} لم يُسجَّل</span><button class="mn ok sm" data-x="crep">${IC.copy} نسخ</button></div><div class="box" style="padding:6px 12px">`;
+      h+=pres.length?pres.map(n=>`<div class="nb" style="display:flex;justify-content:space-between;align-items:center"><b data-tinfo="${n}">${n}</b><span class="tg g">${fmtT(att[n])}</span></div>`).join(""):`<p class="mut" style="margin:6px 0;text-align:center">لم يُسجَّل حضور أحد بعد.</p>`;
+      h+=`</div>`;
+      if(unreg.length)h+=`<div class="gt">لم يُسجَّل حضورهم (${unreg.length})</div><div class="box" style="padding:8px 12px">${unreg.map(n=>`<span class="tg y" data-tinfo="${n}" style="cursor:pointer">${n}</span>`).join("")}</div>`;
+    }
+  }
+  if(tab=="w"){
+    h+=dutyBar();
+    h+=`<div class="r2" style="margin:6px 0"><button class="mn" data-bulk="1">${IC.userPlus} حضور وغياب الصبح</button></div>`;
+    if(nd.length)h+=`<div class="box" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center"><span class="tg r">${nd.length} فصل من غير مدرس</span><button class="bp" style="padding:6px 12px;font-size:12px" data-t="r">وزّع البدائل</button></div>`;
+    if(miss.length)h+=`<div class="box" style="padding:10px 12px"><span class="tg y">${miss.length} فصل مفيهوش مدرس مسجل في الجدول</span><p class="mut" style="margin:5px 0 0">تقدر تضغط "تعديل" على أي فصل ناقص عشان تسجل له مدرس.</p></div>`;
+    h+=w.map(x=>({ci:x.ci,h:row(x,sp)})).concat(miss.map(o=>({ci:o.ci,h:`<div class="it" style="--h:0"><div class="cls" data-cinfo="${cs}|${o.ci}"><b>${o.c}</b><small>${gname(o.c)}</small></div><div class="mid"><span class="tg r">مفيش مدرس مسجل</span></div><button class="mn sm" data-ed="${sd}|${sp}|${o.ci}">${IC.edit} تعديل</button></div>`}))).sort((a,b)=>a.ci-b.ci).map(x=>x.h).join("")||`<p class="mut">مفيش حصص</p>`;
+  }
+
+  if(tab=="f"){
+    if(miss.length)h+=`<p class="mut">ملاحظة: ${miss.length} فصل ناقص مدرس في الجدول، فممكن يكون بعض الفاضيين بيدرّس فيها فعلًا.</p>`;
+    const wsF=wk(),rkList=cands(sp),rkMap={};rkList.forEach((c,idx)=>{rkMap[c.n]=idx+1});
+    const fl=f.map(x=>({...x,l:dayL(x.i,sd)+daySubs(x.n),rk:rkMap[x.n]||999,tot:quota(x.i)+(wsF[x.n]||0)})).sort((a,b)=>!!isAbs(a.n,sp)-!!isAbs(b.n,sp)||a.rk-b.rk||a.l-b.l);
+    h+=fl.map(x=>{
+      const q=sb.find(y=>y.n==x.n),s=sub1(x.i),ex=exempt.includes(x.n),anyAbs=isAbs(x.n),rk=rkMap[x.n];
+      return`<div class="it ${isAbs(x.n,sp)?"ab":""}" style="--h:${HU(s)}">
+        <div class="av">${rk?rk:x.n[0]}</div>
+        <div class="mid">
+          <b data-tinfo="${x.n}">${x.n}</b>${rk?`<span class="tg ${rk<=3?"g":""}">احتياطي ${rk}</span>`:""}${anyAbs?`<span class="tg r" data-absdlg="${x.n}" style="cursor:pointer">${absLabel(x.n)}</span>`:""}
+          <br><span class="cp">${s}</span><span class="tg">الإجمالي ${x.tot}/${CAP}</span><span class="tg">حصص اليوم ${x.l}</span>${q?`<span class="tg g">بديل حصة ${sp} في ${q.c}</span>`:""}${ex?`<span class="tg r">مستثنى</span>`:""}
+        </div>
+        <div class="bt">
+          <div class="bt-row">
+            <button class="mn ${anyAbs?"":"red"}" data-a="${x.n}">${anyAbs?"رجع":"غايب"}</button>
+            <button class="mn sm" data-absdlg="${x.n}" title="غياب جزئي">${IC.timer}</button>${callBtn(x.n)}
+          </div>
+          <button class="mn sm" data-e="${x.n}">${ex?"إلغاء الاستثناء":"استثناء"}</button>
+        </div>
+      </div>`;
+    }).join("")||`<p class="mut">مفيش فاضيين</p>`;
+  }
+
+  if(tab=="r"){
+    const ws=wk(),cm=cumSubs(30);
+    h+=`<div class="gt" style="margin-top:6px"><span>${IC.swap} ${DAYS[sd]} ${dateOf(sd).getDate()}/${dateOf(sd).getMonth()+1}</span><div class="tabs2"><button class="${rMode=="assign"?"on":""}" data-rm="assign">التوزيع</button><button class="${rMode=="roster"?"on":""}" data-rm="roster">كشف 1،2،3</button><button class="${rMode=="stats"?"on":""}" data-rm="stats">الإحصائيات</button></div></div>`;
+
+    if(rMode=="roster"){
+      h+=`<div class="box" style="padding:10px 12px"><div class="rtop"><span class="mut" style="margin:0">الترتيب حسب الأقل نصابًا + احتياطي (حد ${CAP})</span><button class="mn ok sm" data-x="crost">${IC.copy} نسخ الكشف</button></div></div>`;
+      for(let p=1;p<=NP();p++){
+        const ppr=D.P[p-1],rk=cands(p),sbP=subsAt(p);
+        h+=`<div class="gt"><span>الحصة ${p}</span><span class="tg" dir="ltr">${hm(ppr[0])}–${hm(ppr[1])}</span></div><div class="box" style="padding:6px 12px">`;
+        if(!rk.length&&!sbP.length){h+=`<p class="mut" style="margin:4px 0">مفيش مدرسين فاضيين</p>`}
+        else{
+          h+=sbP.map(x=>`<div class="nb" style="display:flex;justify-content:space-between;align-items:center"><div><span class="tg g">مكلف</span> <b data-tinfo="${x.n}">${x.n}</b></div><span class="tg">فصل ${x.c}</span></div>`).join("");
+          h+=rk.slice(0,5).map((c,idx)=>`<div class="nb" style="display:flex;justify-content:space-between;align-items:center"><div><span class="tg ${idx<3?"g":""}">احتياطي ${idx+1}</span> <b data-tinfo="${c.n}">${c.n}</b></div><span class="tg ${c.tot>=CAP?"r":""}">${c.tot}/${CAP}</span></div>`).join("");
+        }
+        h+=`</div>`;
+      }
+    }else if(rMode=="stats"){
+      const srcMap=statMode=="w"?ws:cm;
+      const wl=Object.entries(srcMap).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...wl.map(x=>x[1]));
+      h+=`<div class="gt" style="margin-top:8px"><span>رصيد الاحتياطي</span><div class="tabs2"><button class="${statMode=="w"?"on":""}" data-sm="w">الأسبوع</button><button class="${statMode=="m"?"on":""}" data-sm="m">30 يوم</button></div></div>`;
+      h+=wl.length?`<div class="box">${wl.map(([n,c])=>{const i=D.T.findIndex(t=>t[0]==n);return`<div class="nb"><div style="display:flex;justify-content:space-between;align-items:center"><b data-tinfo="${n}">${n}</b><span class="tg">${c} حصة • نصاب ${i<0?"-":quota(i)}</span></div><div class="bar"><i style="width:${c/mx*100}%;background:hsl(${Math.round(140*(1-c/mx))} 68% 45%)"></i></div></div>`}).join("")}</div>`:`<div class="box"><p class="mut" style="margin:0">مفيش احتياطي مسجل في الفترة دي.</p></div>`;
+      h+=`<div class="gt">المستثنون من الاحتياطي</div><div class="box">${exempt.length?exempt.map(n=>`<div class="nb" style="display:flex;justify-content:space-between;align-items:center"><b>${n}</b><button class="mn sm" data-e="${n}">إلغاء</button></div>`).join(""):`<p class="mut" style="margin:0">مفيش حد مستثنى. تقدر تستثني من تبويب فاضيين.</p>`}</div>`;
+    }else{
+      h+=`<div class="box" style="padding:10px 12px"><div class="rtop"><div class="r2" style="margin:0"><button class="bp" style="padding:7px 12px;font-size:12.5px" data-x="d">وزّع اليوم</button><button class="mn sm" data-bulk="1">${IC.userPlus} غياب الصبح</button><button class="mn sm" data-x="c">مسح</button></div><div class="stp" title="أقصى احتياطي للمعلم في اليوم"><span style="font-size:11px;color:var(--mut);padding:0 3px">الحد</span><button data-md="-1">−</button><b>${MAXD}</b><button data-md="1">+</button></div></div></div>`;
+
+      const clsHits={};
+      for(let q=1;q<=NP();q++)needs(q).forEach(x=>{clsHits[x.c]=(clsHits[x.c]||0)+1});
+      let anyCards=0;
+      for(let p=1;p<=NP();p++){
+        const pnd=needs(p);
+        if(!pnd.length)continue;
+        anyCards=1;
+        const ppr=D.P[p-1];
+        h+=`<div class="gt"><span>الحصة ${p}</span><span class="tg" dir="ltr">${hm(ppr[0])}–${hm(ppr[1])}</span></div>`;
+        h+=pnd.map(x=>{
+          const cd=cands(p,x.ci,x.s),a=asg[x.k],ex=a?[{n:a,q:quota(D.T.findIndex(t=>t[0]==a)),w:(ws[a]||1)-1,tot:quota(D.T.findIndex(t=>t[0]==a))+(ws[a]||1)-1,fr:"",s:0}]:[];
+          return`<div class="box" style="--h:${HU(x.s)};margin:6px 0;padding:10px 12px">
+            <div class="it" style="box-shadow:none;border:0;margin:0;padding:0">
+              <div class="cls" data-cinfo="${cs}|${x.ci}"><b>${x.c}</b><small>${gname(x.c)}</small></div>
+              <div class="mid"><b data-tinfo="${x.n}">${x.n}</b><span class="cp">${x.s}</span>${clsHits[x.c]>=2?`<span class="tg y">⚠ ${clsHits[x.c]} احتياطي</span>`:""}</div>
+            </div>
+            <div class="rsel">
+              <select data-k="${x.k}" ${locked?"disabled":""}><option value="">-- اختار بديل --</option>${ex.concat(cd.filter(c=>c.n!=a)).map(c=>`<option value="${c.n}" ${a==c.n?"selected":""}>${c.sameC?"⭐ ":""}${c.sameS&&!c.sameC?"📘 ":""}${c.n} (${c.tot!==undefined?c.tot:c.q}/${CAP})${c.stk>=4?" 🔥":""}${c.s>=MAXD?" ⚠":""}</option>`).join("")}${(()=>{const xc=crossCands(p).filter(c=>c.n!=a);return xc.length?`<optgroup label="🆘 طوارئ من ${SECN[OSC()]}">${xc.map(c=>`<option value="${c.n}" ${a==c.n?"selected":""}>${c.n} (${c.q}/${CAP})</option>`).join("")}</optgroup>`:""})()}</select>
+              ${a?`<a class="mn ok sm" href="${waLink(a,p,x.c,x.s,x.n)}" target="_blank" rel="noopener" title="إرسال واتساب">${IC.msg}</a>`:""}
+            </div>
+          </div>`;
+        }).join("");
+      }
+      if(!anyCards)h+=`<div class="box"><p class="mut" style="margin:0;text-align:center">مفيش غياب محتاج بديل النهاردة.</p></div>`;
+    }
+  }
+  if(tab=="m"){
+    const wkA=weekAssistants(),cur=wkA[sd];
+    h+=`<div class="gt" style="margin-top:6px"><span>${IC.shield} الإشراف العام والمساعدون • ${DAYS[sd]}</span><button class="mn ok sm" data-x="cm">${IC.copy} نسخ الأسبوع</button></div>`;
+    h+=`<div class="box" style="padding:10px 12px;border-inline-start:4px solid var(--ac)">
+      <div style="font-size:11.5px;color:var(--mut);font-weight:700;margin-bottom:4px">المشرف العام (${DAYS[sd]})</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${cur.gens.map(n=>{const isT=SEC.u.T.some(t=>t[0]==n)||SEC.l.T.some(t=>t[0]==n);return `<span class="tg" style="font-size:13px;padding:4px 12px;${isT?"cursor:pointer":""}" ${isT?`data-tinfo="${n}"`:""}>${n}${isT?` (${teacherDayCnt(n,sd)} حصص)`:" (إشراف فقط)"}</span>${callBtn(n)}`}).join("")}</div>
+    </div>`;
+    h+=`<div class="gt"><span>المشرفون المساعدون (2 عليا + 2 صغرى • بدون تكرار)</span><span class="tg g">4 مساعدين</span></div>`;
+    h+=cur.asst.map((x,idx)=>{
+      const sb=teacherSubName(x.n);
+      return`<div class="it ${x.ab?"ab":""}" style="--h:${HU(sb)}">
+        <div class="av">${idx+1}</div>
+        <div class="mid">
+          <b data-tinfo="${x.n}">${x.n}</b>${x.ab?`<span class="tg r">غايب</span>`:""}
+          <br><span class="cp">${sb}</span><span class="tg">${x.sec=="u"?"عليا":"صغرى"}</span><span class="tg g">${x.dc} حصص اليوم</span><span class="tg ${x.q>=24?"r":""}">نصاب ${x.q}</span>
+        </div>
+      </div>`;
+    }).join("");
+    h+=`<div class="gt">جدول الإشراف الأسبوعي</div><div class="box" style="padding:6px 12px">`;
+    h+=wkA.map(row=>`<div class="nb">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><b>${DAYS[row.d]} <small style="color:var(--mut)">(${dateOf(row.d).getDate()}/${dateOf(row.d).getMonth()+1})</small></b><span class="tg">عام: ${row.gens.join(" و ")}</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px">${row.asst.map(a=>`<span class="cp" style="--h:195;cursor:pointer" data-tinfo="${a.n}">${a.n} (${a.dc})</span>`).join("")}</div>
+    </div>`).join("");
+    h+=`</div>`;
+  }
+  if(tab=="c"){
+    let last="";
+    D.C.forEach((c,ci)=>{
+      const g=gname(c);if(g!=last){h+=`<div class="gt">${g}</div>`;last=g}
+      const t=D.T.find(t=>t[1].some(r=>r[0]==sd&&r[1]==sp&&r[2]==ci)),e=t&&t[1].find(r=>r[0]==sd&&r[1]==sp&&r[2]==ci),s=e?D.S[e[3]]:"",bs=t&&asg[sp+"|"+c],ab=t&&isAbs(t[0],sp);
+      h+=`<div class="it ${ab&&!bs?"ab":""}" style="--h:${HU(s||"-")}">
+        <div class="cls" data-cinfo="${cs}|${ci}"><b>${c}</b></div>
+        <div class="mid">${t?(ab&&bs?`<b data-tinfo="${bs}">${bs}</b><span class="tg g">احتياطي</span><span class="tg" data-tinfo="${t[0]}">بدل: ${t[0]}</span>`:`<b data-tinfo="${t[0]}">${t[0]}</b>${ab?`<span class="tg r">${absLabel(t[0])}</span>`:""}`)+`<br><span class="cp">${s}</span>`:`<span class="tg r">من غير مدرس</span>`}</div>
+        <button class="mn sm" data-ed="${sd}|${sp}|${ci}">${IC.edit}</button>
+      </div>`;
+    });
+  }
+
+  if(tab=="s")h+=`<div class="box" style="padding:10px 12px;margin-top:12px"><div style="display:flex;gap:6px;align-items:center"><input id="q" type="search" autocomplete="off" placeholder="اكتب حروف من اسم المدرس..." style="margin-top:0;flex:1"><button class="mn ok sm" data-dir="1" style="white-space:nowrap">${IC.users} الدليل</button></div><div class="sugs" id="qsug"></div></div><div id="qr"></div>`;
+  if(tab!="s")h+=`<div class="r2"><button class="mn" data-x="cp">${IC.share} نسخ الحصة</button><button class="mn" data-x="cd">${IC.share} احتياطي القسم</button><button class="mn ok" data-x="ca">${IC.msg} احتياطي القسمين</button><button class="mn" data-x="lnk">${IC.link} رابط اليوم</button><button class="mn red" data-x="rs">تصفير اليوم</button></div>`;
+
+  const isS=(tab=="s"),isR=(tab=="r");
+  $("hd").style.display=isS?"none":"";
+  $("sp").style.display=(isS||isR)?"none":"";
+  if(isR){setHdHide(true)}
+  else if(!isS){if(!manHide)setHdHide(false);sizeSp()}
+  $("out").innerHTML=h;$("out").className=anim?"an":"";
+  if(anim)[...$("out").children].forEach((e,i)=>e.style.animationDelay=Math.min(i,10)*24+"ms");
+  anim=0;countUp();
+
+  if(tab=="s"){
+    const allNames=[...new Set([...SEC.u.T,...SEC.l.T].map(t=>t[0]))].sort((a,b)=>a.localeCompare(b,"ar"));
+    const drawSearch=()=>{
+      const raw=$("q").value,v=norm(raw);
+      if(!v){
+        $("qsug").innerHTML="";
+        $("qr").innerHTML=`<div class="box"><p class="mut" style="margin:0;text-align:center">ابدأ بكتابة حروف من اسم المدرس وهتظهرلك الاقتراحات وجدوله الأسبوعي.</p></div>`;
+        return;
+      }
+      const names=allNames.filter(n=>norm(n).includes(v));
+      $("qsug").innerHTML=names.slice(0,12).map(n=>`<button type="button" class="qchip ${norm(n)==v?"on":""}" data-pick="${n}">${n}</button>`).join("");
+      $("qr").innerHTML=names.map(n=>`<div style="margin:10px 0">${teacherCardHtml(n)}</div>`).join("")||`<div class="box"><p class="mut" style="margin:0;text-align:center">مفيش نتايج مطابقة</p></div>`;
+    };
+    $("q").oninput=drawSearch;
+    $("qsug").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;$("q").value=b.dataset.pick;drawSearch();$("q").focus()};
+    drawSearch();
+  }
+}
+
+/* Modals: غياب جزئي / تعديل الجدول / الإعدادات والنسخ الاحتياطي */
+function openModal(html){$("mdl").innerHTML=html;$("ov").classList.add("on")}
+function closeModal(){$("ov").classList.remove("on")}
+$("ov").onclick=e=>{if(e.target===$("ov"))closeModal()};
+
+
+
+function parseVCF(raw){
+  raw=raw.replace(/\r\n/g,"\n").replace(/=\n/g,"").replace(/\n[ \t]/g,"");
+  const out=[];
+  raw.split("BEGIN:VCARD").slice(1).forEach(c=>{
+    let fn="",tel="";
+    c.split("\n").forEach(line=>{
+      if(line.startsWith("FN")){
+        const idx=line.indexOf(":");if(idx<0)return;
+        const hd=line.slice(0,idx).toUpperCase();let v=line.slice(idx+1).trim();
+        if(hd.includes("QUOTED-PRINTABLE")){
+          try{v=decodeURIComponent(v.replace(/=([0-9A-Fa-f]{2})/g,"%$1"))}catch(e){}
+        }
+        fn=v;
+      }else if(!tel&&line.startsWith("TEL")){
+        const idx=line.indexOf(":");if(idx<0)return;
+        tel=line.slice(idx+1).replace(/[^\d+]/g,"").trim();
+      }
+    });
+    if(fn&&tel)out.push([fn,tel]);
+  });
+  return out;
+}
+function importVCFText(raw){
+  const contacts=parseVCF(raw);
+  const allT=[...new Set([...SEC.u.T,...SEC.l.T].map(t=>t[0]))];
+  let matched=0;
+  allT.forEach(tn=>{
+    const nt=norm(tn),parts=nt.split(/\s+/).filter(Boolean);
+    const hit=contacts.find(([fn])=>{const nf=norm(fn);return nf.includes(nt)||nt.includes(nf)||(parts.length>=2&&nf.includes(parts[0])&&nf.includes(parts[1]))});
+    if(hit){phones[tn]=hit[1];matched++}
+  });
+  sj("phones-v1",phones);cloudPush(true);
+  return {total:contacts.length,matched};
+}
+
+
+function showDirectoryModal(){
+  const allT=[...new Set([...SEC.u.T,...SEC.l.T].map(t=>t[0]))].sort((a,b)=>a.localeCompare(b,"ar"));
+  let fMode="all";
+  openModal(`
+    <div class="mdl-h"><h3>${IC.users} دليل معلمي المدرسة (${allT.length})</h3><button class="mn sm" onclick="closeModal()">✕</button></div>
+    <p class="mut" style="margin:0 0 6px">مدرسة جيل المستقبل الخاصة • اضغط على الرقم للاتصال أو التعديل</p>
+    <input id="dq" type="search" placeholder="ابحث بالاسم أو المادة...">
+    <div class="r2" style="margin:8px 0 6px;justify-content:space-between">
+      <div class="tabs2" id="dfTabs">
+        <button class="on" data-df="all">الكل</button>
+        <button data-df="u">العليا</button>
+        <button data-df="l">الصغرى</button>
+        <button data-df="ph">برقم (${allT.filter(n=>getPh(n)).length})</button>
+      </div>
+      <div class="bt-row">
+        <button class="mn sm" id="dVcf">${IC.userPlus} .vcf</button>
+        <button class="mn ok sm" id="dCopy">${IC.copy} نسخ</button>
+      </div>
+    </div>
+    <input type="file" id="dVcfFile" accept=".vcf,text/vcard,text/x-vcard" style="display:none">
+    <div class="blist" id="dlist" style="max-height:55vh"></div>
+  `);
+  const draw=()=>{
+    const v=norm($("dq").value);
+    const rows=allT.filter(n=>{
+      const tu=SEC.u.T.some(t=>t[0]==n),tl=SEC.l.T.some(t=>t[0]==n),sb=teacherSubName(n);
+      if(fMode=="u"&&!tu)return false;
+      if(fMode=="l"&&!tl)return false;
+      if(fMode=="ph"&&!getPh(n))return false;
+      return !v||norm(n).includes(v)||norm(sb).includes(v);
+    });
+    $("dlist").innerHTML=rows.map(n=>{
+      const tu=SEC.u.T.some(t=>t[0]==n),tl=SEC.l.T.some(t=>t[0]==n),sb=teacherSubName(n),ph=getPh(n);
+      const secTag=tu&&tl?"عليا + صغرى":(tu?"العليا":"الصغرى");
+      let pNum=ph.replace(/[^\d]/g,"");if(pNum.startsWith("01")&&pNum.length==11)pNum="2"+pNum;
+      return`<div class="brow" style="align-items:center">
+        <div style="min-width:0;flex:1">
+          <b data-tinfo="${n}">${n}</b>
+          <div style="font-size:11px;color:var(--mut)">${sb} • ${secTag} • نصاب ${teacherTotalQ(n)}</div>
+          ${ph?`<div style="font-size:11.5px;color:var(--ok);font-weight:700" dir="ltr">${ph}</div>`:""}
+        </div>
+        <div class="bt-row">
+          ${ph?`<a class="mn ok sm" href="tel:${ph}" title="اتصال">${IC.phone}</a><a class="mn sm" href="https://wa.me/${pNum}" target="_blank" rel="noopener" title="واتساب">${IC.msg}</a>`:""}
+          <button class="mn sm" data-dph="${n}" title="تعديل/إضافة رقم">${IC.edit}</button>
+        </div>
+      </div>`;
+    }).join("")||`<p class="mut" style="text-align:center;margin:12px 0">مفيش نتايج</p>`;
+  };
+  $("dq").oninput=draw;
+  $("dfTabs").onclick=e=>{const b=e.target.closest("[data-df]");if(!b)return;fMode=b.dataset.df;$("dfTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};
+  $("dlist").onclick=e=>{
+    const b=e.target.closest("[data-dph]");
+    if(!b)return;
+    const n=b.dataset.dph,cur=getPh(n),nw=prompt("رقم هاتف أ/ "+n+":",cur);
+    if(nw!==null){const cl=nw.replace(/[^\d+]/g,"").trim();if(cl)phones[n]=cl;else delete phones[n];sj("phones-v1",phones);cloudPush(true);draw();render();toast("تم حفظ الرقم ✓")}
+  };
+  $("dVcf").onclick=()=>$("dVcfFile").click();
+  $("dVcfFile").onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();r.onload=()=>{const res=importVCFText(r.result||"");draw();render();toast(`تم ربط ${res.matched} معلم ✓`)};r.readAsText(f);
+  };
+  $("dCopy").onclick=()=>{
+    const txt="📒 *دليل معلمي مدرسة جيل المستقبل الخاصة*\n\n"+allT.map((n,i)=>`${i+1}. ${n} (${teacherSubName(n)})${getPh(n)?" — "+getPh(n):""}`).join("\n");
+    navigator.clipboard.writeText(txt).then(()=>toast("تم نسخ الدليل ✓")).catch(()=>prompt("انسخ:",txt));
+  };
+  draw();
+}
+
+function showBulkAbs(){
+  const allT=[...new Set([...SEC.u.T,...SEC.l.T].map(t=>t[0]))].sort((a,b)=>a.localeCompare(b,"ar"));
+  openModal(`
+    <div class="mdl-h"><h3>حضور وغياب الصبح (${DAYS[sd]})</h3><button class="mn sm" onclick="closeModal()">✕</button></div>
+    <p class="mut" style="margin:0 0 4px">اضغط <b>غائب</b> لمن لم يحضر (يفضل في القائمة)، و<b>حاضر</b> عند وصوله فيختفي ويتسجل وقت حضوره.</p>
+    <div id="bcnt" class="mut" style="margin:0 0 6px;font-weight:700"></div>
+    <input id="bq" type="search" placeholder="ابحث عن اسم المدرس...">
+    <div class="blist" id="blist"></div>
+    <div class="r2" style="margin-top:10px">
+      <button class="bp" id="bDist">توزيع الاحتياطي لليوم كله</button>
+      <button class="mn" id="bDone">تم</button>
+    </div>
+  `);
+  const draw=()=>{
+    const v=norm($("bq").value);
+    const pend=allT.filter(n=>!att[n]),nAbs=pend.filter(n=>isAbs(n)).length;
+    $("bcnt").textContent=`${allT.length-pend.length} حاضر • ${nAbs} غائب • ${pend.length-nAbs} لم يُسجَّل`;
+    $("blist").innerHTML=pend.filter(n=>!v||norm(n).includes(v)).map(n=>`<div class="brow"><b ${isAbs(n)?'style="color:var(--bad)"':""}>${n}</b><div class="bt-row"><button class="mn sm ${isAbs(n)?"red":""}" data-bab="${n}">غائب</button><button class="mn ok sm" data-bpr="${n}">حاضر</button></div></div>`).join("")||`<p class="mut" style="text-align:center;margin:12px 0">${v?"مفيش نتايج":"كل المدرسين سُجِّل حضورهم ✓"}</p>`;
+  };
+  $("bq").oninput=draw;
+  $("blist").onclick=e=>{
+    const a=e.target.closest("[data-bab]"),p=e.target.closest("[data-bpr]");
+    if(a){const n=a.dataset.bab;absent[n]=1;delete att[n];saveAbs();saveAtt();draw()}
+    else if(p){const n=p.dataset.bpr;delete absent[n];att[n]=nowStr();saveAbs();saveAtt();draw();toast(n+" • حاضر "+fmtT(att[n]))}
+  };
+  $("bDone").onclick=()=>{closeModal();render()};
+  $("bDist").onclick=()=>{snap();for(let q=1;q<=NP();q++)auto(q);saveA();closeModal();tab="r";render();toast("تم توزيع اليوم ✓",true)};
+  draw();
+}
+
+function showDutyModal(){
+  const d=dutyOv[sd]||{};
+  openModal(`
+    <div class="mdl-h"><h3>إشراف ${DAYS[sd]}</h3><button class="mn sm" onclick="closeModal()">✕</button></div>
+    <label class="mut">إشراف الطابور:</label><input id="dt" value="${d.t||""}" placeholder="اسم المشرف...">
+    <label class="mut">إشراف البوابة:</label><input id="db" value="${d.b||""}" placeholder="اسم المشرف...">
+    <label class="mut">إشراف الفسحة:</label><input id="df" value="${d.f||""}" placeholder="اسم المشرف...">
+    <label class="mut">إشراف الانصراف:</label><input id="de" value="${d.e||""}" placeholder="اسم المشرف...">
+    <div class="r2" style="margin-top:12px"><button class="bp" id="dSave">حفظ الإشراف</button></div>
+  `);
+  $("dSave").onclick=()=>{
+    dutyOv[sd]={t:$("dt").value.trim(),b:$("db").value.trim(),f:$("df").value.trim(),e:$("de").value.trim()};
+    sj("duty-v1",dutyOv);cloudPush(true);closeModal();render();toast("تم حفظ الإشراف ✓");
+  };
+}
+
+
+
+async function copyWeekAssistants(){
+  const wkA=weekAssistants();
+  const txt="📋 *جدول الإشراف العام والمساعدين*\n"+wkA.map(r=>`\n*${DAYS[r.d]}* (${dateOf(r.d).getDate()}/${dateOf(r.d).getMonth()+1}):\n• المشرف العام: ${r.gens.join(" و ")}\n• المساعدون: ${r.asst.map(a=>`${a.n} (${a.dc})`).join("، ")}`).join("\n");
+  try{await navigator.clipboard.writeText(txt);toast("تم نسخ جدول الإشراف ✓")}catch(e){prompt("انسخ:",txt)}
+}
+
+async function copyReport(){
+  const allN=[...new Set([...SEC.u.T,...SEC.l.T].map(t=>t[0]))].sort((a,b)=>a.localeCompare(b,"ar"));
+  const pres=allN.filter(n=>att[n]).sort((a,b)=>att[a].localeCompare(att[b])||a.localeCompare(b,"ar"));
+  const ab=allN.filter(n=>isAbs(n)),un=allN.filter(n=>!att[n]&&!isAbs(n));
+  let t=`📋 *تقرير الحضور - ${DAYS[sd]} ${dateOf(sd).getDate()}/${dateOf(sd).getMonth()+1}*\n\n✅ حاضر (${pres.length}):\n`+(pres.map(n=>`• ${n} — ${fmtT(att[n])}`).join("\n")||"—");
+  t+=`\n\n❌ غائب (${ab.length}):\n`+(ab.map(n=>`• ${n}`).join("\n")||"—");
+  if(un.length)t+=`\n\n⏳ لم يُسجَّل (${un.length}):\n`+un.map(n=>`• ${n}`).join("\n");
+  try{await navigator.clipboard.writeText(t);toast("تم نسخ تقرير الحضور ✓")}catch(e){prompt("انسخ:",t)}
+}
+
+async function copyRoster(){
+  let out=`📋 *كشف الاحتياطي (1، 2، 3) - ${SECN[cs]}*\n${DAYS[sd]} ${dateOf(sd).getDate()}/${dateOf(sd).getMonth()+1}\n`;
+  for(let p=1;p<=NP();p++){
+    const rk=cands(p),ppr=D.P[p-1];
+    out+=`\n*الحصة ${p}* (${hm(ppr[0])}):\n`;
+    if(!rk.length)out+="— لا يوجد فاضيين\n";
+    else out+=rk.slice(0,5).map((c,i)=>`احتياطي ${i+1}: ${c.n} (${c.tot}/${CAP})`).join("\n")+"\n";
+  }
+  try{await navigator.clipboard.writeText(out);toast("تم نسخ كشف الاحتياطي ✓")}catch(e){prompt("انسخ:",out)}
+}
+
+async function copyAllSections(){
+  const dtStr=`${DAYS[sd]} ${dateOf(sd).getDate()}/${dateOf(sd).getMonth()+1}`;
+  let out=`📋 *احتياطي المدرسة - ${dtStr}*\n`;
+  let any=0;
+  ["u","l"].forEach(sc=>{
+    const secObj=SEC[sc],secAsg=sc==cs?asg:lj("asg2-"+sc+"-"+fd(dateOf(sd)),{});
+    let secTxt="";
+    for(let p=1;p<=secObj.P.length;p++){
+      const pnd=[];
+      secObj.T.forEach(([n,e])=>{
+        const v=absent[n];
+        const ab=(v===1||v===true)||(v&&typeof v==="object"&&Array.isArray(v[sc])&&v[sc].includes(p));
+        if(!ab)return;
+        const x=e.find(r=>r[0]==sd&&r[1]==p);
+        if(x)pnd.push({ci:x[2],c:secObj.C[x[2]],n,s:secObj.S[x[3]],k:p+"|"+secObj.C[x[2]]});
+      });
+      pnd.sort((a,b)=>a.ci-b.ci);
+      if(!pnd.length)continue;
+      any=1;
+      secTxt+=`\nالحصة ${p} (${hm(secObj.P[p-1][0])}):\n`+pnd.map(x=>`• ${x.c}: ${secAsg[x.k]||"⚠ بدون بديل"} (بدل ${x.n})`).join("\n")+"\n";
+    }
+    if(secTxt)out+=`\n*━━ ${SECN[sc]} ━━*`+secTxt;
+  });
+  if(!any)out+="\nمفيش غياب متسجل النهاردة.";
+  try{await navigator.clipboard.writeText(out);toast("تم نسخ احتياطي القسمين ✓")}catch(e){prompt("انسخ:",out)}
+}
+
+async function shareDayLink(){
+  const payload={d:fd(dateOf(sd)),sd,wo:weekOffset,abs:absent,asgU:lj("asg2-u-"+fd(dateOf(sd)),{}),asgL:lj("asg2-l-"+fd(dateOf(sd)),{})};
+  const enc=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const url=location.href.split("#")[0]+"#sync="+enc;
+  try{await navigator.clipboard.writeText(url);toast("تم نسخ رابط مشاركة اليوم ✓")}catch(e){prompt("انسخ الرابط:",url)}
+}
+
+(function checkSyncHash(){
+  if(!location.hash.startsWith("#sync="))return;
+  try{
+    const raw=decodeURIComponent(escape(atob(location.hash.slice(6))));
+    const p=JSON.parse(raw);
+    if(p&&p.d&&confirm("تم استلام بيانات غياب واحتياطي يوم ("+p.d+"). هل تريد تحميلها؟")){
+      sj("abs2-u-"+p.d,p.abs||{});sj("abs2-l-"+p.d,p.abs||{});
+      sj("asg2-u-"+p.d,p.asgU||{});sj("asg2-l-"+p.d,p.asgL||{});
+      if(typeof p.sd==="number")sd=p.sd;
+      if(typeof p.wo==="number")weekOffset=p.wo;
+      follow=false;
+      toast("تم تحميل بيانات اليوم ✓");
+    }
+    history.replaceState(null,"",location.pathname+location.search);
+  }catch(e){}
+})();
+
+function showAbsDialog(name){
+  const v=absent[name];
+  const full=(v===1||v===true);
+  const curArr=full?Array.from({length:NP()},(_,i)=>i+1):(v&&typeof v==="object"&&Array.isArray(v[cs])?v[cs]:[]);
+  openModal(`
+    <div class="mdl-h"><h3>⏱ غياب: ${name}</h3><button class="mn sm" onclick="closeModal()">✕</button></div>
+    <p class="mut">اختار الحصص اللي هيغيبها في <b>${SECN[cs]}</b> أو سجّل غياب اليوم كله:</p>
+    <div class="pgrid" id="pgrid">${Array.from({length:NP()},(_,i)=>i+1).map(p=>`<button class="pbtn ${curArr.includes(p)?"on":""}" data-ap="${p}">حصة ${p}</button>`).join("")}</div>
+    <div class="r2" style="margin-top:12px">
+      <button class="bp" id="savePart">حفظ الحصص المحددة</button>
+      <button class="mn red" id="setFull">اليوم كله</button>
+      <button class="mn ok" id="setPres">حضور (إلغاء الغياب)</button>
+    </div>
+  `);
+  const sel=new Set(curArr);
+  $("pgrid").onclick=e=>{const b=e.target.closest("[data-ap]");if(!b)return;const p=+b.dataset.ap;sel.has(p)?sel.delete(p):sel.add(p);b.classList.toggle("on")};
+  $("savePart").onclick=()=>{
+    if(!sel.size){delete absent[name]}
+    else{
+      const prev=(typeof absent[name]==="object"&&absent[name])?absent[name]:{};
+      absent[name]={...prev,[cs]:[...sel].sort((a,b)=>a-b)};
+    }
+    saveAbs();closeModal();render();toast("تم حفظ الغياب ✓");
+  };
+  $("setFull").onclick=()=>{absent[name]=1;delete att[name];saveAtt();saveAbs();closeModal();render();toast("تم تسجيل غياب اليوم ✓")};
+  $("setPres").onclick=()=>{delete absent[name];att[name]=nowStr();saveAtt();saveAbs();closeModal();render();toast("تم إلغاء الغياب ✓")};
+}
+
+function showEditSlot(key){
+  const [d,p,ci]=key.split("|").map(Number);
+  const curT=D.T.find(t=>t[1].some(r=>r[0]==d&&r[1]==p&&r[2]==ci));
+  const curE=curT&&curT[1].find(r=>r[0]==d&&r[1]==p&&r[2]==ci);
+  const curName=curT?curT[0]:"";
+  const curSub=curE?curE[3]:0;
+  openModal(`
+    <div class="mdl-h"><h3>✏️ تعديل فصل ${D.C[ci]} • حصة ${p}</h3><button class="mn sm" onclick="closeModal()">✕</button></div>
+    <label class="mut">المدرس المسجل:</label>
+    <select id="edT"><option value="">-- من غير مدرس --</option>${D.T.map(t=>`<option value="${t[0]}" ${t[0]==curName?"selected":""}>${t[0]}</option>`).join("")}</select>
+    <input id="edNew" placeholder="أو اكتب اسم مدرس جديد...">
+    <label class="mut" style="display:block;margin-top:8px">المادة:</label>
+    <select id="edS">${D.S.map((s,i)=>`<option value="${i}" ${i==curSub?"selected":""}>${s}</option>`).join("")}</select>
+    <div class="r2" style="margin-top:12px">
+      <button class="bp" id="edSave">حفظ التعديل</button>
+      <button class="mn red" id="edClr">تفريغ الحصة</button>
+    </div>
+  `);
+  $("edSave").onclick=()=>{
+    const n=($("edNew").value.trim()||$("edT").value).trim(),si=+$("edS").value;
+    if(!schedOv[cs])schedOv[cs]={};
+    if(!n)schedOv[cs][key]=null;
+    else schedOv[cs][key]={n,si};
+    sj("sched-ov-v1",schedOv);applyOverrides();cloudPush(true);closeModal();render();toast("تم تحديث الجدول ✓");
+  };
+  $("edClr").onclick=()=>{
+    if(!schedOv[cs])schedOv[cs]={};
+    schedOv[cs][key]=null;
+    sj("sched-ov-v1",schedOv);applyOverrides();cloudPush(true);closeModal();render();toast("تم تفريغ الحصة ✓");
+  };
+}
+
+function showSettings(){
+  const isFile=location.protocol==="file:";
+  openModal(`
+    <div class="mdl-h"><h3>⚙️ الإعدادات والنسخ الاحتياطي</h3><button class="mn sm" onclick="closeModal()">✕</button></div>
+    <div class="nb">
+      <b>☁️ المزامنة التلقائية بين المشرفين (Firebase)</b>
+      <p class="mut" style="margin:4px 0">حط رابط قاعدة بيانات Firebase عشان أي غياب أو احتياطي يتحدث تلقائيًا عند باقي المشرفين:</p>
+      <input id="syncIn" dir="ltr" value="${syncUrl}" placeholder="https://xxxx-default-rtdb.firebaseio.com">
+      <div class="r2" style="margin:6px 0 0">
+        <button class="bp sm" id="syncSave">حفظ وتفعيل</button>
+        <button class="mn ok sm" id="syncTest">مزامنة الآن</button>
+        ${syncUrl?`<button class="mn red sm" id="syncOff">إيقاف</button>`:""}
+      </div>
+      <details style="margin-top:6px;font-size:11.5px;color:var(--mut)">
+        <summary style="cursor:pointer;font-weight:700">إزاي أعمل الرابط المجاني في دقيقتين؟</summary>
+        <div style="margin-top:4px;line-height:1.7">1. افتح <b>console.firebase.google.com</b> بحساب جوجل.<br>2. اعمل <b>Create a project</b> ← من القائمة اختار <b>Build ← Realtime Database</b>.<br>3. اضغط <b>Create Database</b> واختار <b>Start in test mode</b>.<br>4. انسخ الرابط اللي فوق الجدول وحطه هنا وفي موبايل كل مشرف.</div>
+      </details>
+    </div>
+    <div class="nb">
+      <b>💬 تخصيص رسالة الواتساب</b>
+      <label class="mut" style="display:block">صيغة الرسالة (المتغيرات: {البديل} {الحصة} {الوقت} {الفصل} {المادة} {الأساسي}):</label>
+      <textarea id="waTplIn" rows="3" style="width:100%;margin-top:4px;border-radius:11px;border:1px solid var(--bd);padding:8px;background:var(--card2);color:var(--tx);font:inherit;font-size:12.5px">${waTpl}</textarea>
+      <label class="mut" style="display:block">اسم المدرسة / توقيع الإشراف (اختياري):</label>
+      <input id="waSigIn" value="${waSig}" placeholder="مثال: الإشراف العام - مدرسة ...">
+      <div class="r2" style="margin:6px 0 0"><button class="bp sm" id="saveWaBtn">حفظ الصيغة</button><button class="mn sm" id="rstWaBtn">الافتراضي</button></div>
+    </div>
+    <div class="nb">
+      <b>📞 أرقام المعلمين (استيراد جهات الاتصال .vcf)</b>
+      <p class="mut" style="margin:4px 0">ارفع ملف <code>.vcf</code> لربط أرقام المعلمين أوتوماتيك وتفعيل زر الاتصال المباشر (${Object.keys(phones).length} رقم مسجل حاليًا):</p>
+      <div class="r2" style="margin:6px 0 0">
+        <button class="bp sm" id="vcfBtn">📇 استيراد ملف (.vcf)</button><button class="mn ok sm" id="openDirBtn">${IC.users} فتح دليل المعلمين</button>
+        <input type="file" id="vcfFile" accept=".vcf,text/vcard,text/x-vcard" style="display:none">
+      </div>
+    </div>
+    <div class="nb">
+      <b>💾 حفظ واسترجاع البيانات</b>
+      <p class="mut">احفظ نسخة من الغياب والاحتياطي وتعديلات الجدول أو انقلها لجهاز تاني.</p>
+      <div class="r2" style="margin:6px 0">
+        <button class="bp" id="expBtn">⬇️ تصدير نسخة (JSON)</button>
+        <button class="mn" id="impBtn">⬆️ استيراد نسخة</button>
+        <input type="file" id="impFile" accept=".json" style="display:none">
+      </div>
+    </div>
+    <div class="nb">
+      <b>📅 تعديلات الجدول</b>
+      <p class="mut">لو عدّلت حصص من الواجهة وعايز ترجع للجدول الأصلي:</p>
+      <button class="mn red sm" id="rstSched">استرجاع الجدول الأصلي</button>
+    </div>
+    <div class="nb" style="display:flex;justify-content:space-between;align-items:center">
+      <div><b>مدرسة جيل المستقبل الخاصة</b><div class="mut" style="margin:0">إعداد أ/ عبدالرازق فرج • معلم اللغة العربية</div></div>
+      <button class="mn sm" id="showExBtn">خروج</button>
+    </div>
+    <div class="nb">
+      <b>📱 التثبيت كتطبيق (PWA)</b>
+      <p class="mut">${isFile?"الملف شغال محليًا (file://). لتثبيته كتطبيق على شاشة الموبايل، ارفعه على أي استضافة مجانية (زي GitHub Pages) أو افتحه من متصفح الموبايل واختر (إضافة للشاشة الرئيسية).":"اضغط (إضافة إلى الشاشة الرئيسية / Add to Home Screen) من قائمة المتصفح لتثبيته والعمل بدون إنترنت."}</p>
+    </div>
+  `);
+  $("syncSave").onclick=()=>{
+    syncUrl=$("syncIn").value.trim().replace(/\/+$/,"");
+    sj("sync-url-v1",syncUrl);
+    if($("sdot"))$("sdot").style.display=syncUrl?"inline-block":"none";
+    if(syncUrl){cloudPull(true);toast("تم تفعيل المزامنة التلقائية ✓")}else toast("تم إيقاف المزامنة");
+  };
+  $("syncTest").onclick=()=>{if(!syncUrl){toast("اكتب الرابط واحفظه الأول");return}cloudPull(true);toast("جاري المزامنة...")};
+  if($("syncOff"))$("syncOff").onclick=()=>{syncUrl="";$("syncIn").value="";sj("sync-url-v1","");if($("sdot"))$("sdot").style.display="none";toast("تم إيقاف المزامنة")};
+  $("saveWaBtn").onclick=()=>{waTpl=$("waTplIn").value.trim()||DEF_WA;waSig=$("waSigIn").value.trim();sj("wa-tpl-v1",waTpl);sj("wa-sig-v1",waSig);toast("تم حفظ صيغة الواتساب ✓")};
+  $("rstWaBtn").onclick=()=>{waTpl=DEF_WA;waSig="";$("waTplIn").value=DEF_WA;$("waSigIn").value="";sj("wa-tpl-v1",waTpl);sj("wa-sig-v1",waSig);toast("تم استرجاع الصيغة الافتراضية ✓")};
+  $("openDirBtn").onclick=()=>{closeModal();showDirectoryModal()};
+  $("vcfBtn").onclick=()=>$("vcfFile").click();
+  $("vcfFile").onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{
+      const res=importVCFText(r.result||"");
+      closeModal();render();
+      toast(`تم ربط ${res.matched} معلم من أصل ${res.total} جهة اتصال ✓`);
+    };
+    r.readAsText(f);
+  };
+  $("expBtn").onclick=()=>{
+    const data={};
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k&&(k.startsWith("abs2-")||k.startsWith("att2-")||k.startsWith("asg2-")||k.startsWith("ex-")||k=="sched-ov-v1"||k=="maxd-v1"||k=="theme-v1"))data[k]=localStorage.getItem(k);
+    }
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ishraf-backup-"+fd(new Date())+".json";a.click();
+    toast("تم تحميل النسخة الاحتياطية ✓");
+  };
+  $("impBtn").onclick=()=>$("impFile").click();
+  $("impFile").onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{
+      try{
+        const obj=JSON.parse(r.result);
+        Object.entries(obj).forEach(([k,v])=>localStorage.setItem(k,v));
+        MAXD=Math.max(1,Math.min(4,+lj("maxd-v1",1)||1));
+        schedOv=lj("sched-ov-v1",{});
+        applyOverrides();closeModal();render();toast("تم استيراد البيانات بنجاح ✓");
+      }catch(err){alert("ملف غير صالح")}
+    };
+    r.readAsText(f);
+  };
+  $("showExBtn").onclick=()=>{closeModal();$("exitov").classList.remove("off")};
+  $("rstSched").onclick=()=>{
+    if(!confirm("استرجاع الجدول الأصلي ومسح التعديلات اليدوية؟"))return;
+    schedOv={};sj("sched-ov-v1",schedOv);applyOverrides();cloudPush(true);closeModal();render();toast("تم استرجاع الجدول ✓");
+  };
+}
+
+$("thm").onclick=()=>{
+  theme=theme==="auto"?"dark":(theme==="dark"?"light":"auto");
+  sj("theme-v1",theme);applyTheme();applyLock();$("apptitle").innerHTML=IC.clip+` الإشراف <span id="sdot" class="sdot" style="display:${syncUrl?"inline-block":"none"}" title="حالة المزامنة"></span>`;$("cfg").innerHTML=IC.gear;$("hdhide").innerHTML=ic(`<path d="m18 15-6-6-6 6"/>`,14)+" إخفاء الهيدر";
+  toast(theme==="dark"?"الوضع الداكن":(theme==="light"?"الوضع الفاتح":"تلقائي حسب الجهاز"));
+};
+$("cfg").onclick=showSettings;
+$("lck").onclick=()=>{locked=!locked;sj("lock-v1",locked);applyLock();render();toast(locked?"تم قفل التعديلات (تصفح آمن)":"تم فتح التعديلات")};
+
+async function copy(day){
+  let t;
+  if(day){
+    t=`🔄 احتياطي ${SECN[cs]} - ${DAYS[sd]} ${dateOf(sd).getDate()}/${dateOf(sd).getMonth()+1}\n`;
+    let any=0;
+    for(let p=1;p<=NP();p++){
+      const n=needs(p);if(!n.length)continue;any=1;
+      t+=`\nالحصة ${p} (${hm(D.P[p-1][0])}):\n`+n.map(x=>`${x.c}: ${asg[x.k]||"⚠ من غير بديل"} (بدل ${x.n} - ${x.s})`).join("\n")+"\n";
+    }
+    if(!any)t+="\nمفيش غياب متسجل.";
+  }else{
+    const{w,f}=slot(sd,sp),sb=subsAt(sp),sn=sb.map(x=>x.n);
+    t=`📋 ${SECN[cs]} - ${DAYS[sd]} - الحصة ${sp} (${hm(D.P[sp-1][0])})\n\n✅ شغالين:\n`+w.map(x=>`${x.c}: ${x.n} (${x.s})`+(isAbs(x.n,sp)?" ❌ غايب":"")).join("\n")+"\n\n🟢 فاضيين:\n"+f.filter(x=>!isAbs(x.n,sp)&&!sn.includes(x.n)).map(x=>x.n).join("، ")+(sb.length?"\n\n🔄 احتياطي:\n"+sb.map(x=>x.c+": "+x.n).join("\n"):"");
+  }
+  try{await navigator.clipboard.writeText(t);toast("تم النسخ ✓")}catch(e){prompt("انسخ:",t)}
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-a],[data-t],[data-s],[data-d],[data-p],[data-x],[data-e],[data-wk],[data-md],[data-sm],[data-rm],[data-absdlg],[data-ed],[data-cpt],[data-htog],[data-bulk],[data-duty],[data-tinfo],[data-cinfo],[data-phed],[data-dir]");
+  if(!t)return;const g=t.dataset;
+  if(g.htog){const nx=!hd.classList.contains("hide");manHide=nx;if(!nx)hd.classList.remove("mini");setHdHide(nx);return}
+  if(g.dir){showDirectoryModal();return}
+  if(g.tinfo){showTeacherModal(g.tinfo);return}
+  if(g.cinfo){const[sc,ci]=g.cinfo.split("|");showClassModal(sc,+ci);return}
+  if(g.phed){const n=g.phed,cur=getPh(n),nw=prompt("رقم هاتف أ/ "+n+":",cur);if(nw!==null){const cl=nw.replace(/[^\d+]/g,"").trim();if(cl)phones[n]=cl;else delete phones[n];sj("phones-v1",phones);cloudPush(true);showTeacherModal(n);render();toast("تم حفظ الرقم ✓")}return}
+  const isMut=g.bulk||g.duty||g.absdlg||g.ed||g.md!==undefined||g.a||g.e||(g.x&&["p","d","c","rs"].includes(g.x));
+  if(locked&&isMut){toast("الشاشة مقفولة — اضغط القفل لفتح التعديل");return}
+  if(g.bulk){showBulkAbs();return}
+  if(g.duty){showDutyModal();return}
+  if(g.absdlg){showAbsDialog(g.absdlg);return}
+  if(g.ed){showEditSlot(g.ed);return}
+  if(g.cpt){
+    const n=g.cpt,tu=SEC.u.T.find(x=>x[0]==n),tl=SEC.l.T.find(x=>x[0]==n);
+    let txt=`📅 جدول أ/ ${n}\n`;
+    if(tu)txt+=(tl?"\n[الصفوف العليا]\n":"\n")+DAYS.map((nm,di)=>`${nm}: ${tu[1].filter(x=>x[0]==di).sort((a,b)=>a[1]-b[1]).map(x=>x[1]+"←"+SEC.u.C[x[2]]).join(" • ")||"-"}`).join("\n");
+    if(tl)txt+=(tu?"\n\n[الصفوف الصغرى]\n":"\n")+DAYS.map((nm,di)=>`${nm}: ${tl[1].filter(x=>x[0]==di).sort((a,b)=>a[1]-b[1]).map(x=>x[1]+"←"+SEC.l.C[x[2]]).join(" • ")||"-"}`).join("\n");
+    navigator.clipboard.writeText(txt).then(()=>toast("تم نسخ جدول المدرس ✓")).catch(()=>prompt("انسخ:",txt));
+    return;
+  }
+  if(g.wk!==undefined){const v=+g.wk;weekOffset=v===0?0:weekOffset+v;follow=false;anim=1}
+  else if(g.md!==undefined){MAXD=Math.max(1,Math.min(4,MAXD+ +g.md));sj("maxd-v1",MAXD);cloudPush(true);toast("الحد اليومي: "+MAXD)}
+  else if(g.sm){statMode=g.sm}
+  else if(g.rm){rMode=g.rm;anim=1}
+  else if(g.a){if(isAbs(g.a)){delete absent[g.a];att[g.a]=nowStr()}else{absent[g.a]=1;delete att[g.a]}saveAbs();saveAtt()}
+  else if(g.e){const i=exempt.indexOf(g.e);i<0?exempt.push(g.e):exempt.splice(i,1);saveEx()}
+  else if(g.t){tab=g.t;anim=1}
+  else if(g.s){cs=g.s;tab="w";follow=(weekOffset===0);anim=1}
+  else if(g.d!==undefined){sd=+g.d;follow=false;anim=1}
+  else if(g.p!==undefined){sp=+g.p;follow=false;if(tab=="s")tab="f";gotop=1;anim=1}
+  else if(g.x){
+    const x=g.x;
+    if(x=="now"){weekOffset=0;follow=true;if(tab=="s")tab="f";gotop=1;anim=1}
+    if(x=="p"){snap();auto(sp);saveA();toast("تم توزيع الحصة ✓",true)}
+    if(x=="d"){snap();for(let q=1;q<=NP();q++)auto(q);saveA();toast("تم توزيع اليوم ✓",true)}
+    if(x=="c"){snap();asg={};saveA();toast("تم مسح البدائل",true)}
+    if(x=="rs"){if(!confirm("تصفير غياب واحتياطي اليوم في القسمين؟"))return;snap();absent={};att={};asg={};saveAbs();saveAtt();saveA();sj("asg2-"+OSC()+"-"+fd(dateOf(sd)),{});cloudPush(false);toast("تم تصفير اليوم",true)}
+    if(x=="cp"||x=="cd"){copy(x=="cd");return}
+    if(x=="ca"){copyAllSections();return}
+    if(x=="crost"){copyRoster();return}
+    if(x=="crep"){copyReport();return}
+    if(x=="cm"){copyWeekAssistants();return}
+    if(x=="lnk"){shareDayLink();return}
+  }
+  if(g.d!==undefined||g.s||g.wk!==undefined){load();cloudPull(true)}
+  render();
+  if(gotop){gotop=0;scrollTo(0,0)}
+});
+
+document.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(locked){render();toast("الشاشة مقفولة");return}e.target.value?asg[k]=e.target.value:delete asg[k];saveA();render()});
+setInterval(()=>{const N=nowInfo();if(follow&&weekOffset===0&&(N.p!=sp||N.d!=sd)&&tab!="s")render();else clk()},30000);
+setInterval(()=>{if(syncUrl)cloudPull(false)},6000);
+if(syncUrl)cloudPull(true);
+
+const hd=$("hd"),pv={};
+function sizeSp(){if(!hd.classList.contains("mini")&&!hd.classList.contains("hide"))$("sp").style.height=hd.offsetHeight+"px"}
+function countUp(){document.querySelectorAll("[data-k2]").forEach(e=>{const k=e.dataset.k2,t=+e.dataset.v,f=pv[k];pv[k]=t;if(f===undefined||f==t||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const s0=performance.now();(function st(n){const x=Math.min(1,(n-s0)/320);e.firstChild.nodeValue=Math.round(f+(t-f)*x);if(x<1)requestAnimationFrame(st)})(s0)})}
+function go(k){let p=sp+k,d=sd;if(p>NP()){if(d>=4)return;d++;p=1}else if(p<1){if(d<=0)return;d--;p=NP()}sd=d;sp=p;follow=false;anim=1;load();render();scrollTo(0,0)}
+let ly=0,tx=0,ty=0,tk=1,manHide=false;
+const setHdHide=(v,adjSp=true)=>{
+  hd.classList.toggle("hide",v);
+  if(adjSp){if(v)$("sp").style.height="6px";else sizeSp()}
+  const tb=document.querySelector("[data-htog]");
+  if(tb)tb.innerHTML=`<i>${v?IC.down:IC.up}</i>${v?"إظهار":"إخفاء"}`;
+};
+$("hdhide").onclick=()=>{manHide=true;setHdHide(true,true)};
+addEventListener("scroll",()=>{
+  const y=scrollY;
+  if(!manHide&&tab!="r"&&tab!="s"){
+    if(y>ly+10&&y>110)setHdHide(true,false);
+    else if(y<ly-10||y<30)setHdHide(false,false);
+  }
+  ly=y;
+},{passive:true});
+$("sum").onclick=()=>hd.classList.remove("mini");
+document.addEventListener("touchstart",e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tk=!e.target.closest(".rw,select,input,.nav,.ov")},{passive:true});
+document.addEventListener("touchend",e=>{if(!tk||tab=="s"||$("ov").classList.contains("on"))return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>80&&Math.abs(dy)<45)go(dx<0?1:-1)},{passive:true});
+addEventListener("resize",sizeSp);
+
+/* PWA Manifest & Service Worker (when served over HTTP/HTTPS) */
+try{
+  const mf={name:"الإشراف العام",short_name:"الإشراف",dir:"rtl",lang:"ar",display:"standalone",background_color:"#f4f6fb",theme_color:"#312e81",start_url:"."};
+  const ml=document.createElement("link");ml.rel="manifest";ml.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:"application/json"}));document.head.appendChild(ml);
+  if("serviceWorker"in navigator&&location.protocol.startsWith("http")){
+    const swCode=`self.addEventListener("fetch",e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const c=res.clone();caches.open("ishraf-v1").then(ca=>ca.put(e.request,c));return res}).catch(()=>caches.match(e.request)))));`;
+    navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode],{type:"application/javascript"}))).catch(()=>{});
+  }
+}catch(e){}
+
+
+/* Intro & Exit handling */
+setTimeout(()=>$("spl").classList.add("off"),3500);
+$("spl").onclick=()=>$("spl").classList.add("off");
+try{
+  history.replaceState({ishraf:0},"");
+  history.pushState({ishraf:1},"");
+  addEventListener("popstate",()=>{
+    if($("ov").classList.contains("on")){closeModal();history.pushState({ishraf:1},"");return}
+    $("exitov").classList.remove("off");
+  });
+}catch(e){}
+$("exBack").onclick=()=>{$("exitov").classList.add("off");try{history.pushState({ishraf:1},"")}catch(e){}};
+$("exConfirm").onclick=()=>{
+  $("exitov").querySelector(".spl-acts").innerHTML="<span style='font-size:13px;opacity:.85'>شكراً لاستخدامك التطبيق — يمكنك إغلاق النافذة الآن</span>";
+  setTimeout(()=>{try{window.close()}catch(e){}},400);
+  try{history.go(-2)}catch(e){}
+};
+
+render();sizeSp();document.fonts&&document.fonts.ready.then(sizeSp);
+</script></body></html>
